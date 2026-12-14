@@ -155,7 +155,8 @@ public final class Main {
     Boolean accepted = options.allowed() == null ? null : VerificationResult.evaluate(detected, options.allowed())
       .accepted();
     if (options.json()) {
-      out.println(JSON.writeValueAsString(new Output(file.toString(), detected, accepted)));
+      out.writeBytes(JSON.writeValueAsBytes(new Output(file.toString(), detected, accepted)));
+      out.write('\n');
     } else {
       String decision = accepted == null ? "" : accepted ? "\taccepted" : "\trejected";
       out.printf("%s\t%s\t%s%s%n", file, detected.label(),

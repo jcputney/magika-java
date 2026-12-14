@@ -21,6 +21,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import org.junit.jupiter.api.Tag;
@@ -56,9 +57,12 @@ class MainTest {
   void recursiveJsonIsOneObjectPerFile(
     @TempDir
     Path dir) throws Exception {
-    Path file = Files.createDirectory(dir.resolve("nested")).resolve("sample name.txt");
+    Path file = Files.createDirectory(dir.resolve("nested")).resolve("café name.txt");
     Files.writeString(file, "text");
-    assertThat(run("identify", "--recursive", "--json", dir.toString())).isZero();
+    String[] args = {"identify", "--recursive", "--json", dir.toString()};
+    PrintStream console = new PrintStream(stdout, true, StandardCharsets.ISO_8859_1);
+    assertThat(Main.run(args, console, new PrintStream(stderr))).isZero();
+    assertThat(stdout.toString(StandardCharsets.UTF_8)).endsWith("\n");
     var result = new ObjectMapper().readTree(stdout.toByteArray());
     assertThat(result.path("path").asText()).isEqualTo(file.toString());
     assertThat(result.at("/detected/mimeType").asText()).isEqualTo("text/plain");
