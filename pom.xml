@@ -4,7 +4,7 @@
 
     <groupId>dev.jcputney</groupId>
     <artifactId>magika-java-parent</artifactId>
-    <version>0.5.0-SNAPSHOT</version>
+    <version>0.5.0</version>
     <packaging>pom</packaging>
 
     <name>Magika for Java Parent</name>
@@ -21,7 +21,7 @@
         <url>${project.url}</url>
         <connection>scm:git:https://github.com/jcputney/magika-java.git</connection>
         <developerConnection>scm:git:git@github.com:jcputney/magika-java.git</developerConnection>
-        <tag>HEAD</tag>
+        <tag>v0.5.0</tag>
     </scm>
 
     <developers>
@@ -45,7 +45,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven.compiler.release>17</maven.compiler.release>
-        <project.build.outputTimestamp>2026-05-20T18:07:29Z</project.build.outputTimestamp>
+        <project.build.outputTimestamp>2026-12-14T17:06:18Z</project.build.outputTimestamp>
 
         <version.onnxruntime>1.32.0</version.onnxruntime>
         <version.jackson>2.23.0</version.jackson>
