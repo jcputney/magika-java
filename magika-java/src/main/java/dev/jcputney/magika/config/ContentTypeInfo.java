@@ -38,18 +38,12 @@ import java.util.Objects;
  * @param isText      true if {@code LabelResolver}'s low-confidence fallback should map to TXT
  */
 public record ContentTypeInfo(
-                              @JsonProperty("label")
-                              String label,
-                              @JsonProperty("group")
-                              String group,
-                              @JsonProperty("mime_type")
-                              String mimeType,
-                              @JsonProperty("description")
-                              String description,
-                              @JsonProperty("extensions")
-                              List<String> extensions,
-                              @JsonProperty("is_text")
-                              boolean isText) {
+                              @JsonProperty("label") String label,
+                              @JsonProperty("group") String group,
+                              @JsonProperty("mime_type") String mimeType,
+                              @JsonProperty("description") String description,
+                              @JsonProperty("extensions") List<String> extensions,
+                              @JsonProperty("is_text") boolean isText) {
 
   public ContentTypeInfo {
     Objects.requireNonNull(label, "label");

@@ -27,7 +27,7 @@ jobs:
     needs: guard
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Pre-flight checks (CHANGELOG / README / pom version)
         run: |
           set -euo pipefail
@@ -90,12 +90,12 @@ jobs:
       # "main-protection" ruleset — so release:prepare can push the
       # `prepare release` and `prepare for next development iteration` commits
       # without satisfying the 8 required status checks first.
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           token: ${{ secrets.RELEASE_TOKEN }}
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           java-version: '17'
           distribution: temurin
@@ -126,7 +126,7 @@ jobs:
           RELEASE_TAG=$(grep '^scm.tag=' release.properties | cut -d'=' -f2)
           echo "RELEASE_TAG=${RELEASE_TAG}" >> "$GITHUB_ENV"
           mvn -B -ntp -Dstyle.color=always release:perform -P sign \
-            -DconnectionUrl=scm:git:https://github.com/${REPO}.git
+            "-DconnectionUrl=scm:git:https://github.com/${REPO}.git"
           echo "Released ${RELEASE_TAG} 🚀" >> "$GITHUB_STEP_SUMMARY"
         env:
           OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
@@ -181,18 +181,18 @@ jobs:
           ls -la release-assets/
 
       - name: Attest build provenance for JARs
-        uses: actions/attest-build-provenance@v3
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: 'release-assets/*.jar'
 
       - name: Attest magika-java SBOM
-        uses: actions/attest-sbom@v3
+        uses: actions/attest-sbom@v4
         with:
           subject-path: 'release-assets/magika-java-${{ env.RELEASE_VERSION }}.jar'
           sbom-path: 'release-assets/magika-java-${{ env.RELEASE_VERSION }}-cyclonedx.json'
 
       - name: Attest magika-java-tika SBOM
-        uses: actions/attest-sbom@v3
+        uses: actions/attest-sbom@v4
         with:
           subject-path: 'release-assets/magika-java-tika-${{ env.RELEASE_VERSION }}.jar'
           sbom-path: 'release-assets/magika-java-tika-${{ env.RELEASE_VERSION }}-cyclonedx.json'
