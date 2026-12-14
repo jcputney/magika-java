@@ -1,0 +1,60 @@
+name: Upstream compatibility
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 6 * * 1'
+  pull_request:
+    paths:
+      - 'magika-java/src/main/resources/**'
+      - 'magika-java/src/test/resources/fixtures/**'
+      - '.github/scripts/**'
+      - '.github/workflows/upstream.yml'
+      - 'docs/content-types.md'
+
+permissions:
+  contents: read
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Report registry changes
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: python3 .github/scripts/catalog.py --base "$BASE" >> "$GITHUB_STEP_SUMMARY"
+      - name: Check generated catalog
+        run: |
+          python3 .github/scripts/catalog.py
+          git diff --exit-code -- docs/content-types.md
+
+  assets:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 .github/scripts/upstream.py assets
+
+  predictions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the pinned oracle for PRs or latest stable release for monitoring
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            python -m pip install magika==1.0.3 onnxruntime==1.32.0
+          else
+            python -m pip install magika
+          fi
+      - run: python .github/scripts/upstream.py predictions

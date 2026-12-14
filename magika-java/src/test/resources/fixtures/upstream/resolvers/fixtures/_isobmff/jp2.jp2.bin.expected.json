@@ -1,0 +1,16 @@
+{
+  "dl": {
+    "label": "jp2",
+    "overwriteReason": "NONE",
+    "score": 0.6342903971672058
+  },
+  "output": {
+    "label": "jp2",
+    "overwriteReason": "NONE",
+    "score": 0.6342903971672058
+  },
+  "score": 0.6342903971672058,
+  "status": "ok",
+  "upstream_magika_git_sha": "9f225aa480e675af44343b9160f077073ed1b752",
+  "upstream_magika_version": "1.0.3"
+}

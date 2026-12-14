@@ -103,8 +103,8 @@ class UpstreamParityIT {
   Stream<DynamicTest> parityHighConfidenceFixtures() throws IOException {
     List<Path> all = FixtureLoader.discoverFixtures(FIXTURES_ROOT);
     assertThat(all)
-      .as("at least 25 fixtures required (TEST-01)")
-      .hasSizeGreaterThanOrEqualTo(25);
+      .as("preserve the complete 0.6.0 corpus")
+      .hasSizeGreaterThanOrEqualTo(130);
     return all.stream()
       .filter(p -> {
         String n = p.getFileName().toString();

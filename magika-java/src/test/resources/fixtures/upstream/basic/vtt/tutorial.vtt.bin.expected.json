@@ -1,0 +1,16 @@
+{
+  "dl": {
+    "label": "vtt",
+    "overwriteReason": "NONE",
+    "score": 0.998102605342865
+  },
+  "output": {
+    "label": "vtt",
+    "overwriteReason": "NONE",
+    "score": 0.998102605342865
+  },
+  "score": 0.998102605342865,
+  "status": "ok",
+  "upstream_magika_git_sha": "9f225aa480e675af44343b9160f077073ed1b752",
+  "upstream_magika_version": "1.0.3"
+}

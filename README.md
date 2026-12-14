@@ -10,9 +10,9 @@ Apache License 2.0.
 [![Maven Central](https://img.shields.io/maven-central/v/dev.jcputney/magika-java.svg)](https://central.sonatype.com/artifact/dev.jcputney/magika-java)
 
 **Parity** tests compare labels, status and overwrite reasons against Python
-`magika==1.0.3` (commit `9f225aa480e6`) on 35 fixtures. Scores must differ by
+`magika==1.0.3` (commit `9f225aa480e6`) on 130 fixtures. Scores must differ by
 less than `0.0001`. The [bundled registry](docs/MODEL_CARD.md) has 480 metadata
-entries. The model predicts 214 labels and uses no Magika 2.0 native resolvers.
+entries. The model predicts [214 labels](docs/content-types.md). See the [Magika 2.0 comparison](docs/upstream.md) for native resolver differences.
 
 ## Getting started
 

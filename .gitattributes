@@ -14,9 +14,10 @@
 # upstream Python against the LF-source bytes. Even fixtures detected as text
 # (e.g. small .bin files that happen to be ASCII) MUST NOT be converted, or
 # the parity-byte invariant breaks.
-src/test/resources/fixtures/** -text
+magika-java/src/test/resources/fixtures/** -text
 
 # --- Bundled ONNX model + vendored configs: binary resources ---
 # The model SHA-256 is enforced at load (ModelLoadException on mismatch), but
 # this is defense in depth — git should never modify these regardless.
-src/main/resources/dev/jcputney/magika/models/** -text
+magika-java/src/main/resources/dev/jcputney/magika/models/** -text
+magika-java/src/test/resources/fixtures/**/*.bin binary

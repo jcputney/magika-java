@@ -1,0 +1,16 @@
+{
+  "dl": {
+    "label": "coff",
+    "overwriteReason": "NONE",
+    "score": 0.5366067886352539
+  },
+  "output": {
+    "label": "coff",
+    "overwriteReason": "NONE",
+    "score": 0.5366067886352539
+  },
+  "score": 0.5366067886352539,
+  "status": "ok",
+  "upstream_magika_git_sha": "9f225aa480e675af44343b9160f077073ed1b752",
+  "upstream_magika_version": "1.0.3"
+}

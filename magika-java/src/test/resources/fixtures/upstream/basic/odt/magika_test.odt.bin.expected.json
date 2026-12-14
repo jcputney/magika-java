@@ -1,0 +1,16 @@
+{
+  "dl": {
+    "label": "odt",
+    "overwriteReason": "NONE",
+    "score": 0.9999110698699951
+  },
+  "output": {
+    "label": "odt",
+    "overwriteReason": "NONE",
+    "score": 0.9999110698699951
+  },
+  "score": 0.9999110698699951,
+  "status": "ok",
+  "upstream_magika_git_sha": "9f225aa480e675af44343b9160f077073ed1b752",
+  "upstream_magika_version": "1.0.3"
+}
