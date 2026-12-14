@@ -40,18 +40,12 @@ import java.util.Objects;
  * rule uses {@code ImportOption.DoNotIncludeTests} so test-scope Jackson imports are permitted.
  */
 public record ExpectedResult(
-                             @JsonProperty("dl")
-                             ExpectedPrediction dl,
-                             @JsonProperty("output")
-                             ExpectedPrediction output,
-                             @JsonProperty("score")
-                             double score,
-                             @JsonProperty("status")
-                             String status,
-                             @JsonProperty("upstream_magika_version")
-                             String upstreamMagikaVersion,
-                             @JsonProperty("upstream_magika_git_sha")
-                             String upstreamMagikaGitSha) {
+                             @JsonProperty("dl") ExpectedPrediction dl,
+                             @JsonProperty("output") ExpectedPrediction output,
+                             @JsonProperty("score") double score,
+                             @JsonProperty("status") String status,
+                             @JsonProperty("upstream_magika_version") String upstreamMagikaVersion,
+                             @JsonProperty("upstream_magika_git_sha") String upstreamMagikaGitSha) {
 
   public ExpectedResult {
     Objects.requireNonNull(dl, "dl");
@@ -76,12 +70,9 @@ public record ExpectedResult(
 
   /** One prediction column from the sidecar (either {@code dl} or {@code output}). */
   public record ExpectedPrediction(
-                                   @JsonProperty("label")
-                                   String label,
-                                   @JsonProperty("score")
-                                   double score,
-                                   @JsonProperty("overwriteReason")
-                                   String overwriteReason) {
+                                   @JsonProperty("label") String label,
+                                   @JsonProperty("score") double score,
+                                   @JsonProperty("overwriteReason") String overwriteReason) {
 
     /** Convenience: parses the string reason back to the Java enum. */
     public OverwriteReason overwriteReasonEnum() {

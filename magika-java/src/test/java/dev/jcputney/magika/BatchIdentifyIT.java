@@ -87,8 +87,9 @@ class BatchIdentifyIT {
   }
 
   @Test
-  void identifyPaths_unreadable_file_returns_PERMISSION_ERROR_status(@TempDir
-  Path tmp)
+  void identifyPaths_unreadable_file_returns_PERMISSION_ERROR_status(
+    @TempDir
+    Path tmp)
     throws Exception {
     // POSIX-only — Windows chmod 000 does not reliably make a file unreadable to the JVM.
     assumeTrue(

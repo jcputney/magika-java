@@ -80,8 +80,9 @@ class MagikaApiIT {
   }
 
   @Test
-  void identifyPath_directory_throws_InvalidInputException(@TempDir
-  Path tmp) {
+  void identifyPath_directory_throws_InvalidInputException(
+    @TempDir
+    Path tmp) {
     try (Magika m = Magika.create()) {
       assertThatThrownBy(() -> m.identifyPath(tmp))
         .isInstanceOf(InvalidInputException.class)
@@ -90,8 +91,9 @@ class MagikaApiIT {
   }
 
   @Test
-  void identifyPath_symlink_is_followed(@TempDir
-  Path tmp) throws Exception {
+  void identifyPath_symlink_is_followed(
+    @TempDir
+    Path tmp) throws Exception {
     Path target = tmp.resolve("target.txt");
     Files.writeString(target, "<html>hello from a linked file</html>");
     Path link = tmp.resolve("link.txt");
@@ -152,8 +154,9 @@ class MagikaApiIT {
   }
 
   @Test
-  void post_close_identifyPath_throws_IllegalStateException(@TempDir
-  Path tmp) throws Exception {
+  void post_close_identifyPath_throws_IllegalStateException(
+    @TempDir
+    Path tmp) throws Exception {
     Path p = tmp.resolve("sample.txt");
     Files.writeString(p, "some text");
     Magika m = Magika.create();
@@ -236,8 +239,9 @@ class MagikaApiIT {
   }
 
   @Test
-  void identifyPath_plain_text_runs_model_and_returns_non_null_result(@TempDir
-  Path tmp)
+  void identifyPath_plain_text_runs_model_and_returns_non_null_result(
+    @TempDir
+    Path tmp)
     throws Exception {
     // Size >= min_file_size_for_dl (8) so the model actually runs. Exercises the full
     // extract-window + run-model + resolve-label pipeline without asserting a specific label

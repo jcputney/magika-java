@@ -50,30 +50,18 @@ import java.util.Objects;
  * @param versionMajor              config schema major version (3 for standard_v3_3)
  */
 public record ThresholdConfig(
-                              @JsonProperty("beg_size")
-                              int begSize,
-                              @JsonProperty("mid_size")
-                              int midSize,
-                              @JsonProperty("end_size")
-                              int endSize,
-                              @JsonProperty("block_size")
-                              int blockSize,
-                              @JsonProperty("padding_token")
-                              int paddingToken,
-                              @JsonProperty("min_file_size_for_dl")
-                              int minFileSizeForDl,
-                              @JsonProperty("medium_confidence_threshold")
-                              double mediumConfidenceThreshold,
-                              @JsonProperty("use_inputs_at_offsets")
-                              boolean useInputsAtOffsets,
-                              @JsonProperty("target_labels_space")
-                              List<String> targetLabelsSpace,
-                              @JsonProperty("thresholds")
-                              Map<String, Double> thresholds,
-                              @JsonProperty("overwrite_map")
-                              Map<String, String> overwriteMap,
-                              @JsonProperty("version_major")
-                              int versionMajor) {
+                              @JsonProperty("beg_size") int begSize,
+                              @JsonProperty("mid_size") int midSize,
+                              @JsonProperty("end_size") int endSize,
+                              @JsonProperty("block_size") int blockSize,
+                              @JsonProperty("padding_token") int paddingToken,
+                              @JsonProperty("min_file_size_for_dl") int minFileSizeForDl,
+                              @JsonProperty("medium_confidence_threshold") double mediumConfidenceThreshold,
+                              @JsonProperty("use_inputs_at_offsets") boolean useInputsAtOffsets,
+                              @JsonProperty("target_labels_space") List<String> targetLabelsSpace,
+                              @JsonProperty("thresholds") Map<String, Double> thresholds,
+                              @JsonProperty("overwrite_map") Map<String, String> overwriteMap,
+                              @JsonProperty("version_major") int versionMajor) {
 
   public ThresholdConfig {
     Objects.requireNonNull(targetLabelsSpace, "targetLabelsSpace");
