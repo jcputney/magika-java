@@ -152,14 +152,8 @@ ExpectedContentTypes docs = ExpectedContentTypes.anyOf(
 
 ### Apache Tika adapter
 
-The adapter depends on Tika 3 by default. Applications using Tika 4 should
-declare `org.apache.tika:tika-core` directly at their Tika 4 version. The same
-adapter JAR implements both detector signatures. CI tests 3.3.2 and 4.3.0.
-
-Tika 4 calls `detect(TikaInputStream, Metadata, ParseContext)`. This method
-leaves metadata unchanged and returns `application/octet-stream` for missing,
-empty or unrecognized input. The two-argument method below retains the Tika 3
-behavior, including configurable metadata output and unknown handling.
+**Version 0.5.0 supports Tika 3.** The Tika 4 entry point is available
+in the development snapshot (`0.5.1-SNAPSHOT`).
 
 `dev.jcputney:magika-java-tika` provides a pure-Java
 `org.apache.tika.detect.Detector` implementation backed by the embedded ONNX
@@ -177,10 +171,22 @@ try (MagikaTikaDetector detector = MagikaTikaDetector.builder().build();
 }
 ```
 
-By default, unknown / empty / `application/octet-stream` detections return
-`null` so Tika composite detector chains can continue. Detection metadata is
-written under Tika-compatible `magika:*` keys such as `magika:label`,
-`magika:mime_type`, `magika:group`, and `magika:score`.
+By default, the two-argument method returns `null` for unknown, empty or
+`application/octet-stream` results so composite detector chains can continue.
+Set `unknownHandling(MagikaTikaDetector.UnknownHandling.OCTET_STREAM)` to
+return `MediaType.OCTET_STREAM` instead. Unless you set `emitMetadata(false)`,
+the method writes `magika:*` keys such as `magika:label`, `magika:mime_type`,
+`magika:group` and `magika:score` to the supplied metadata.
+
+#### Tika 4 (development snapshot)
+
+The snapshot JAR implements both detector signatures and depends on Tika 3
+by default. For Tika 4, declare `org.apache.tika:tika-core` directly at your
+Tika 4 version. CI tests the default Tika 3 dependency and Tika 4.3.0.
+
+Tika 4 calls `detect(TikaInputStream, Metadata, ParseContext)`. This method
+leaves metadata unchanged and returns `application/octet-stream` for missing,
+empty or unrecognized input.
 
 ### Batch detection
 
