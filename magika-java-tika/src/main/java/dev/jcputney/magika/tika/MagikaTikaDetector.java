@@ -27,9 +27,11 @@ import java.io.InputStream;
 import java.util.Locale;
 import java.util.Objects;
 import org.apache.tika.detect.Detector;
+import org.apache.tika.io.TikaInputStream;
 import org.apache.tika.metadata.Metadata;
 import org.apache.tika.metadata.Property;
 import org.apache.tika.mime.MediaType;
+import org.apache.tika.parser.ParseContext;
 
 /**
  * Apache Tika {@link Detector} backed by embedded {@code magika-java}.
@@ -145,32 +147,46 @@ public final class MagikaTikaDetector implements Detector, AutoCloseable {
     }
   }
 
-  @Override
+  // Each Tika major declares only one of these signatures on Detector.
+  /** Tika 3 entry point. Also available to direct callers who want Magika metadata. */
   public MediaType detect(InputStream input, Metadata metadata) throws IOException {
     Objects.requireNonNull(input, "input");
     Objects.requireNonNull(metadata, "metadata");
+    MediaType type = detectType(input, emitMetadata ? metadata : null);
+    if (type == null && unknownHandling == UnknownHandling.OCTET_STREAM) {
+      return MediaType.OCTET_STREAM;
+    }
+    return type;
+  }
 
+  /**
+   * Tika 4 entry point. The detector contract treats metadata as read-only and requires
+   * octet-stream for missing input or inconclusive results.
+   */
+  public MediaType detect(TikaInputStream input, Metadata metadata, ParseContext context)
+    throws IOException {
+    MediaType type = input == null ? null : detectType(input, null);
+    return type == null ? MediaType.OCTET_STREAM : type;
+  }
+
+  private MediaType detectType(InputStream input, Metadata output) throws IOException {
     Magika local = ensureMagika();
     DetectedContentType detected;
     try {
       detected = local.detectBytes(readPreservingMark(input, maxInputBytes));
     } catch (MagikaException | IllegalStateException e) {
-      if (emitMetadata) {
-        metadata.set(MAGIKA_STATUS, "error");
-        metadata.add(MAGIKA_ERRORS, e.getMessage());
+      if (output != null) {
+        output.set(MAGIKA_STATUS, "error");
+        output.add(MAGIKA_ERRORS, e.getMessage());
       }
       throw new IOException("Magika detection failed", e);
     }
 
-    if (emitMetadata) {
-      writeMetadata(metadata, detected, local);
+    if (output != null) {
+      writeMetadata(output, detected, local);
     }
 
-    MediaType mediaType = usefulMediaType(detected);
-    if (mediaType != null) {
-      return mediaType;
-    }
-    return unknownHandling == UnknownHandling.OCTET_STREAM ? MediaType.OCTET_STREAM : null;
+    return usefulMediaType(detected);
   }
 
   @Override
@@ -195,30 +211,16 @@ public final class MagikaTikaDetector implements Detector, AutoCloseable {
     }
   }
 
-  /**
-   * Read the input into a byte[], capped at {@code maxBytes}. When uncapped (Long.MAX_VALUE)
-   * preserves the prior unbounded behavior. When capped, throws {@link IOException} once the
-   * cumulative read exceeds {@code maxBytes} so attackers cannot trickle bytes one chunk at a
-   * time. The {@link InputStream#mark(int)} limit is bounded by the cap (or 8 MiB for the uncapped
-   * default — Integer.MAX_VALUE forced buffered streams to retain absurd state).
-   */
   private static byte[] readPreservingMark(InputStream input, long maxBytes) throws IOException {
-    int markLimit = (int) Math.min(maxBytes, Integer.MAX_VALUE);
-    if (input.markSupported()) {
-      input.mark(markLimit);
+    if (!input.markSupported()) {
+      return readBounded(input, maxBytes);
     }
+    // Include the single byte used to distinguish exact-length from oversized input.
+    input.mark((int) Math.min(maxBytes, Integer.MAX_VALUE - 1L) + 1);
     try {
       return readBounded(input, maxBytes);
     } finally {
-      if (input.markSupported()) {
-        try {
-          input.reset();
-        } catch (IOException ignored) {
-          // Reset may legitimately fail if the underlying buffer overflowed beyond the mark
-          // limit; Tika's composite-detector chain only requires the contract on streams that
-          // honor mark/reset, and our cap means we never read past the mark limit.
-        }
-      }
+      input.reset();
     }
   }
 
@@ -230,7 +232,7 @@ public final class MagikaTikaDetector implements Detector, AutoCloseable {
     byte[] chunk = new byte[8192];
     long total = 0L;
     int read;
-    while ((read = input.read(chunk)) != -1) {
+    while ((read = input.read(chunk, 0, (int) Math.min(chunk.length, maxBytes - total + 1))) != -1) {
       total += read;
       if (total > maxBytes) {
         throw new IOException("input exceeds maxInputBytes=" + maxBytes);

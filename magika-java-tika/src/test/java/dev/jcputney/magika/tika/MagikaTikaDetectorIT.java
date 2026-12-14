@@ -23,8 +23,10 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import org.apache.tika.io.TikaInputStream;
 import org.apache.tika.metadata.Metadata;
 import org.apache.tika.mime.MediaType;
+import org.apache.tika.parser.ParseContext;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
@@ -32,6 +34,44 @@ import org.junit.jupiter.api.Test;
 class MagikaTikaDetectorIT {
 
   private static final Path CORE_FIXTURES = Path.of("../magika-java/src/test/resources/fixtures");
+
+  @Test
+  void tika4_preserves_input_and_treats_metadata_as_read_only() throws Exception {
+    byte[] bytes = Files.readAllBytes(CORE_FIXTURES.resolve("images/sample.png"));
+    Metadata metadata = new Metadata();
+    metadata.set("title", "original");
+    try (MagikaTikaDetector detector = new MagikaTikaDetector();
+      TikaInputStream input = TikaInputStream.get(bytes)) {
+      assertThat(detector.detect(input, metadata, new ParseContext()))
+        .isEqualTo(MediaType.image("png"));
+      assertThat(input.readAllBytes()).isEqualTo(bytes);
+      assertThat(metadata.names()).containsExactly("title");
+      assertThat(metadata.get("title")).isEqualTo("original");
+    }
+  }
+
+  @Test
+  void tika4_returns_octet_stream_for_missing_or_empty_input() throws Exception {
+    try (MagikaTikaDetector detector = new MagikaTikaDetector();
+      TikaInputStream empty = TikaInputStream.get(new byte[0])) {
+      assertThat(detector.detect(null, new Metadata(), new ParseContext()))
+        .isEqualTo(MediaType.OCTET_STREAM);
+      assertThat(detector.detect(empty, new Metadata(), new ParseContext()))
+        .isEqualTo(MediaType.OCTET_STREAM);
+    }
+  }
+
+  @Test
+  void tika4_restores_position_on_limit_failure() throws Exception {
+    byte[] bytes = new byte[16384];
+    bytes[0] = 42;
+    try (MagikaTikaDetector detector = MagikaTikaDetector.builder().maxInputBytes(8).build();
+      TikaInputStream input = TikaInputStream.get(bytes)) {
+      assertThatThrownBy(() -> detector.detect(input, new Metadata(), new ParseContext()))
+        .isInstanceOf(IOException.class).hasMessageContaining("maxInputBytes=8");
+      assertThat(input.read()).isEqualTo(42);
+    }
+  }
 
   @Test
   void detects_known_png_and_emits_metadata() throws Exception {

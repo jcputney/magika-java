@@ -152,6 +152,15 @@ ExpectedContentTypes docs = ExpectedContentTypes.anyOf(
 
 ### Apache Tika adapter
 
+The adapter depends on Tika 3 by default. Applications using Tika 4 should
+declare `org.apache.tika:tika-core` directly at their Tika 4 version. The same
+adapter JAR implements both detector signatures. CI tests 3.3.2 and 4.3.0.
+
+Tika 4 calls `detect(TikaInputStream, Metadata, ParseContext)`. This method
+leaves metadata unchanged and returns `application/octet-stream` for missing,
+empty or unrecognized input. The two-argument method below retains the Tika 3
+behavior, including configurable metadata output and unknown handling.
+
 `dev.jcputney:magika-java-tika` provides a pure-Java
 `org.apache.tika.detect.Detector` implementation backed by the embedded ONNX
 model. It does not shell out to an installed `magika` executable.
