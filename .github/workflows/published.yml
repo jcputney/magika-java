@@ -1,0 +1,57 @@
+name: Published artifacts
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Maven Central version (0.6.0 or newer). Leave blank for latest GitHub release.'
+        type: string
+        required: false
+  schedule:
+    - cron: '17 8 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  consumer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Confirm publication on Maven Central
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$VERSION" ]]; then
+            tag=$(gh release view --json tagName --jq .tagName)
+            VERSION=${tag#v}
+          fi
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          for module in magika-java-parent magika-java magika-java-tika magika-java-cli; do
+            base="https://repo.maven.apache.org/maven2/dev/jcputney/$module/$VERSION/$module-$VERSION"
+            curl --retry 3 -fsSI "$base.pom" > /dev/null
+            if [[ "$module" != magika-java-parent ]]; then
+              curl --retry 3 -fsSI "$base.jar" > /dev/null
+            fi
+          done
+      - name: Run a standalone consumer without building the project
+        run: |
+          set -euo pipefail
+          mvn -B -ntp -f build-config/consumer/pom.xml "-Dmagika.version=$VERSION" \
+            org.apache.maven.plugins:maven-dependency-plugin:3.9.0:build-classpath \
+            -Dmdep.outputFile=target/classpath
+          cp=$(cat build-config/consumer/target/classpath)
+          png=magika-java/src/test/resources/fixtures/images/sample.png
+          java -cp "$cp" build-config/consumer/Smoke.java "$png"
+          java -cp "$cp" dev.jcputney.magika.cli.Main verify --json --allow image/png "$png" \
+            | jq -e '.accepted == true and .detected.label == "png"'
+          echo "Maven Central $VERSION passed the core, Tika and CLI checks." >> "$GITHUB_STEP_SUMMARY"
