@@ -268,6 +268,10 @@ jobs:
             fi
           fi
 
+          if [ -n "$PREV_TAG" ]; then
+            python3 .github/scripts/release_changes.py "$PREV_TAG" "$RELEASE_TAG" >> release-notes.md
+          fi
+
           # Use --notes-file (NOT --notes) — CHANGELOG content can contain markdown
           # that breaks shell-quoting if passed as a string.
           # SBOMs are attached as release assets so consumers who don't pull from
