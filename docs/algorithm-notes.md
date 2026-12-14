@@ -499,15 +499,11 @@ trailer blocks, PDF xref trailer.
   seekable.size)` windows: one from offset `0` (beg), one from offset
   `seekable.size - bytes_num_to_read` (end). See `## Small-file branches`
   worked example.
-- **Minimum bytes to buffer before Plan 5 can call the feature extractor:**
-  `block_size = 4096` bytes. This is the upper bound on a single window read.
-  For files larger than block_size, the implementation still needs access to
-  the LAST block_size bytes of the file — which for a non-seekable stream
-  means buffering **up to the full stream content**.
-- A non-seekable stream of length `N > block_size`: buffer either the full
-  stream (simple; viable for the 50 MB soft-default PITFALLS.md §Pitfall 12
-  suggests) OR implement a rolling tail buffer that retains the last
-  `block_size` bytes as the stream is consumed.
+- Java retains the first block and rolls the last block forward until EOF.
+  The next chunk overwrites the tail except for any overlap in a partial
+  final chunk. Inputs up to two blocks long are retained verbatim.
+  Seekable channels read the same two blocks directly and restore position.
+  Revisit this optimization before adopting a model with a middle window.
 
 **Stream ownership contract:**
 

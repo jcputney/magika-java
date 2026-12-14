@@ -16,15 +16,17 @@
 
 package dev.jcputney.magika.io;
 
+import dev.jcputney.magika.InvalidInputException;
 import dev.jcputney.magika.config.ThresholdConfig;
-import java.io.ByteArrayOutputStream;
+import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.channels.FileChannel;
-import java.nio.file.Files;
+import java.nio.channels.SeekableByteChannel;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.util.Arrays;
 
 /**
  * Turns an {@link InputSource} into the concatenated {@code beg + mid + end} int[] tensor
@@ -69,7 +71,7 @@ public final class ByteWindowExtractor {
       return buildFromPath(p.path(), cfg, tokens);
     }
     if (src instanceof StreamInput s) {
-      return buildFromStream(s.stream(), cfg, tokens);
+      return buildFromBytes(sample(s.stream(), cfg.blockSize(), Long.MAX_VALUE), cfg, tokens);
     }
     throw new IllegalStateException("unreachable: unknown InputSource kind");
   }
@@ -86,51 +88,83 @@ public final class ByteWindowExtractor {
 
   private static int[] buildFromPath(Path path, ThresholdConfig cfg, int[] tokens)
     throws IOException {
-    long size = Files.size(path);
-    int blockSize = cfg.blockSize();
-    int bytesNumToRead = (int) Math.min((long) blockSize, size);
-    byte[] begRaw = new byte[bytesNumToRead];
-    byte[] endRaw = new byte[bytesNumToRead];
     try (FileChannel ch = FileChannel.open(path, StandardOpenOption.READ)) {
-      readFully(ch, ByteBuffer.wrap(begRaw), 0);
-      long endReadOffset = Math.max(0L, size - bytesNumToRead);
-      readFully(ch, ByteBuffer.wrap(endRaw), endReadOffset);
+      return buildFromBytes(sample(ch, cfg.blockSize()), cfg, tokens);
     }
-    fillBegTokens(begRaw, 0, bytesNumToRead, cfg, tokens);
-    fillMidTokens(cfg, tokens);
-    fillEndTokens(endRaw, 0, bytesNumToRead, cfg, tokens);
-    return tokens;
-  }
-
-  private static int[] buildFromStream(InputStream stream, ThresholdConfig cfg, int[] tokens)
-    throws IOException {
-    // D-09: we must buffer enough bytes to cover beg + end, which means up to the full stream for
-    // non-seekable streams. Simplest-correct strategy: read to EOF into a byte[] (upstream Python
-    // has no max-size either per D-10). For streams > 2*block_size this materializes the whole
-    // stream; that's upstream-parity behavior.
-    ByteArrayOutputStream buffer = new ByteArrayOutputStream();
-    byte[] chunk = new byte[8192];
-    int read;
-    while ((read = stream.read(chunk)) != -1) {
-      buffer.write(chunk, 0, read);
-    }
-    return buildFromBytes(buffer.toByteArray(), cfg, tokens);
   }
 
   /**
-   * Read up to {@code buf.remaining()} bytes from {@code ch} starting at absolute file
-   * {@code position}. Stops on EOF (negative read). Aborts with {@link IOException} if the channel
-   * makes no progress (returns 0) for {@link #READ_NO_PROGRESS_LIMIT} consecutive iterations —
-   * {@code FileChannel.read(ByteBuffer, long)} is permitted by the NIO Javadoc to return 0 (e.g.
-   * on certain network-mounted / sparse / async-IO channels), and an unchecked retry loop would
-   * spin forever burning a CPU core.
+   * Keep the first and last raw blocks. The bundled model has no middle window.
+   * Preserve short inputs verbatim for the small-file and UTF-8 fallback branches.
    */
-  private static void readFully(FileChannel ch, ByteBuffer buf, long position) throws IOException {
+  public static byte[] sample(InputStream stream, int block, long limit) throws IOException {
+    byte[] edges = new byte[2 * block];
+    int initial = (int) Math.min(limit, edges.length);
+    int used = fill(stream, edges, initial);
+    if (used < initial) {
+      return Arrays.copyOf(edges, used);
+    }
+    long remaining = limit - used;
+    byte[] next = new byte[block];
+    while (remaining > 0) {
+      int requested = (int) Math.min(remaining, block);
+      int n = fill(stream, next, requested);
+      if (n == 0) {
+        return edges;
+      }
+      // A complete block replaces the tail. For a partial last block, keep its overlap.
+      System.arraycopy(edges, block + n, edges, block, block - n);
+      System.arraycopy(next, 0, edges, edges.length - n, n);
+      if (n < requested) {
+        return edges;
+      }
+      remaining -= n;
+    }
+    if (stream.read() != -1) {
+      throw new InvalidInputException("input exceeds maxBufferBytes=" + limit);
+    }
+    return used == edges.length ? edges : Arrays.copyOf(edges, used);
+  }
+
+  private static int fill(InputStream stream, byte[] bytes, int requested) throws IOException {
+    int used = 0;
+    while (used < requested) {
+      int n = stream.read(bytes, used, requested - used);
+      if (n < 0) {
+        break;
+      }
+      if (n == 0) {
+        throw new IOException("no progress reading stream");
+      }
+      used += n;
+    }
+    return used;
+  }
+
+  /** Read the whole logical file's edges and restore the caller's channel position. */
+  public static byte[] sample(SeekableByteChannel channel, int block) throws IOException {
+    long original = channel.position();
+    try (java.io.Closeable restore = () -> channel.position(original)) {
+      long size = channel.size();
+      byte[] edges = new byte[(int) Math.min(2L * block, size)];
+      channel.position(0);
+      if (size <= edges.length) {
+        readFully(channel, ByteBuffer.wrap(edges));
+      } else {
+        readFully(channel, ByteBuffer.wrap(edges, 0, block));
+        channel.position(size - block);
+        readFully(channel, ByteBuffer.wrap(edges, block, block));
+      }
+      return edges;
+    }
+  }
+
+  private static void readFully(SeekableByteChannel ch, ByteBuffer buf) throws IOException {
     int zeroProgressCount = 0;
     while (buf.hasRemaining()) {
-      int read = ch.read(buf, position + buf.position());
+      int read = ch.read(buf);
       if (read < 0) {
-        break;
+        throw new EOFException("channel ended before its reported size");
       }
       if (read == 0) {
         if (++zeroProgressCount >= READ_NO_PROGRESS_LIMIT) {
@@ -138,7 +172,7 @@ public final class ByteWindowExtractor {
             "no progress reading channel after "
               + READ_NO_PROGRESS_LIMIT
               + " zero-byte reads at position "
-              + (position + buf.position()));
+              + ch.position());
         }
       } else {
         zeroProgressCount = 0;

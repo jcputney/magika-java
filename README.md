@@ -94,7 +94,7 @@ boolean wasOverwritten = !r.dl().type().label()
 
 ### Detection methods
 
-The library offers four entry points, all on the `Magika` instance:
+The library offers five entry points, all on the `Magika` instance:
 
 ```java
 // 1. By path (the library reads the file off disk for you)
@@ -109,12 +109,30 @@ try (InputStream in = Files.newInputStream(Path.of("/data/foo.bin"))) {
   MagikaResult r = m.identifyStream(in);
 }
 
-// 4. Batch — process many paths in parallel
+// 4. Seekable channel (reads from offset zero and restores the original position)
+try (SeekableByteChannel channel = Files.newByteChannel(Path.of("/data/foo.bin"))) {
+  MagikaResult result = m.identifyChannel(channel);
+}
+
+// 5. Batch — process many paths in parallel
 List<Path> paths = List.of(Path.of("/data/a.bin"), Path.of("/data/b.bin"));
 List<MagikaResult> results = m.identifyPaths(paths);
 // or with explicit parallelism:
 List<MagikaResult> results = m.identifyPaths(paths, /*parallelism=*/ 4);
 ```
+
+For large files prefer a path or a seekable channel. The bundled model needs
+only the first and last 4 KiB blocks. `identifyChannel`, `detectChannel` and
+`verifyChannel` leave the channel open and require exclusive access during
+the call. A non-seekable stream is consumed to EOF using fixed-size buffers
+(12 KiB of working byte arrays for large inputs). No temporary file is needed.
+
+For uploads, set a total input limit such as
+`Magika.builder().maxBufferBytes(64L * 1024 * 1024).build()` and configure
+a timeout on the source. The default has no length limit. Detection reads
+at most one byte beyond the limit before rejecting an oversized stream.
+The Tika adapter uses the same sampler with `maxInputBytes`. A caller's
+mark/reset implementation can still buffer data to rewind the stream.
 
 ### Tika-style detection and verification
 
@@ -252,7 +270,7 @@ mode against pinned oracle expectations.
 
 ### Errors
 
-The single-call paths (`identifyPath`, `identifyBytes`, `identifyStream`) throw
+The single-call paths (`identifyPath`, `identifyBytes`, `identifyStream`, `identifyChannel`) throw
 on failure. All exceptions extend the sealed-ish `MagikaException`:
 
 | Exception | When |

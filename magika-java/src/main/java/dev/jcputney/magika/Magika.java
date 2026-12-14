@@ -31,9 +31,9 @@ import dev.jcputney.magika.postprocess.FallbackLogic;
 import dev.jcputney.magika.postprocess.LabelResolver;
 import dev.jcputney.magika.postprocess.ResolvedLabels;
 import dev.jcputney.magika.postprocess.Utf8Validator;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.channels.SeekableByteChannel;
 import java.nio.file.AccessDeniedException;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
@@ -219,12 +219,8 @@ public final class Magika implements AutoCloseable {
   /**
    * Identifies the content type of an {@link InputStream} (API-04, D-09).
    *
-   * <p><b>Stream contract (D-09):</b> The implementation buffers enough bytes to cover all three
-   * slices (beg, mid, end) per {@code docs/algorithm-notes.md} §"Stream handling". An
-   * implementation that only reads {@code beg_size} bytes would silently break parity on formats
-   * where the signal lives in the tail (ZIP end-of-central-directory, TAR trailer, PDF
-   * {@code %%EOF} trailer). For non-seekable streams this means reading to EOF into a byte
-   * buffer.
+   * <p>Consumes the stream to EOF but retains only the leading and trailing blocks for
+   * the bundled model. A configured byte limit applies to the total input, not its sample.
    *
    * <p>The stream is <strong>NOT</strong> closed by this call — the caller owns
    * {@code close()}. Post-return stream position is undefined; callers needing reuse should pass
@@ -246,55 +242,44 @@ public final class Magika implements AutoCloseable {
     try {
       checkOpen();
       ensureEngine();
-      // CR-01 fix: materialize the stream into a byte[] BEFORE entering identifyInternal so the
-      // small-file short-circuit (Pitfall 4 / POST-03) fires for empty / N<min_file_size_for_dl
-      // streams. Without this, an empty or 1..7-byte stream would skip the smallBuffer guard
-      // (smallBuffer was null for the stream path) and run the model on all-padding tokens —
-      // disagreeing with upstream Python which returns the EMPTY / TXT / UNKNOWN sentinel without
-      // invoking the model. D-09 still holds: ByteWindowExtractor.buildFromStream also buffers to
-      // EOF, but the small-file branch is post-strip-aware via knownLength.
-      // maxBufferBytes cap: bounded read throws InvalidInputException when exceeded; default
-      // Long.MAX_VALUE preserves upstream-Python parity (no cap) but Tika operators / anyone
-      // routing untrusted streams sets a finite value to avoid OOM / blocked-thread DoS.
-      byte[] buffered = readBounded(stream);
-      return identifyInternal(new BytesInput(buffered), buffered, buffered.length);
+      byte[] sample = ByteWindowExtractor.sample(stream, config.blockSize(), maxBufferBytes);
+      return identifyInternal(new BytesInput(sample), sample, sample.length);
+    } catch (IOException e) {
+      throw new InvalidInputException("failed to read stream", e);
     } finally {
       inFlight.decrementAndGet();
     }
   }
 
   /**
-   * Read the stream into a byte[], capped at {@link #maxBufferBytes}. When the cap is
-   * {@link Long#MAX_VALUE} (default) this is a thin wrapper over {@link InputStream#readAllBytes()}
-   * — parity-preserving. When the cap is finite, reads in 8 KiB chunks and throws
-   * {@link InvalidInputException} on the first chunk that pushes the cumulative total past the
-   * cap (so attackers cannot trickle bytes one-at-a-time to evade detection).
+   * Classifies the entire channel from offset zero and restores its position, including on
+   * read failure. The caller owns the channel and must provide exclusive access during the call.
+   * The stream byte cap does not apply to seekable inputs.
    */
-  private byte[] readBounded(InputStream stream) {
-    if (maxBufferBytes == Long.MAX_VALUE) {
-      try {
-        return stream.readAllBytes();
-      } catch (IOException e) {
-        throw new InvalidInputException("failed to read stream", e);
-      }
-    }
-    ByteArrayOutputStream out = new ByteArrayOutputStream();
-    byte[] chunk = new byte[8192];
-    long total = 0L;
+  public MagikaResult identifyChannel(SeekableByteChannel channel) {
+    Objects.requireNonNull(channel, "channel");
+    inFlight.incrementAndGet();
     try {
-      int read;
-      while ((read = stream.read(chunk)) != -1) {
-        total += read;
-        if (total > maxBufferBytes) {
-          throw new InvalidInputException(
-            "input exceeds maxBufferBytes=" + maxBufferBytes);
-        }
-        out.write(chunk, 0, read);
-      }
+      checkOpen();
+      ensureEngine();
+      byte[] sample = ByteWindowExtractor.sample(channel, config.blockSize());
+      return identifyInternal(new BytesInput(sample), sample, sample.length);
     } catch (IOException e) {
-      throw new InvalidInputException("failed to read stream", e);
+      throw new InvalidInputException("failed to read channel", e);
+    } finally {
+      inFlight.decrementAndGet();
     }
-    return out.toByteArray();
+  }
+
+  /** Returns MIME metadata with the position and ownership guarantees of {@link #identifyChannel}. */
+  public DetectedContentType detectChannel(SeekableByteChannel channel) {
+    return DetectedContentType.from(identifyChannel(channel));
+  }
+
+  /** Verifies a seekable input against an allowlist without consuming the channel. */
+  public VerificationResult verifyChannel(SeekableByteChannel channel, ExpectedContentTypes expected) {
+    Objects.requireNonNull(expected, "expected");
+    return VerificationResult.evaluate(detectChannel(channel), expected);
   }
 
   /**
