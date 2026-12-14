@@ -12,7 +12,7 @@
     <artifactId>magika-java</artifactId>
     <packaging>jar</packaging>
 
-    <name>magika-java</name>
+    <name>Magika for Java</name>
     <description>Clean-room Java binding for Google Magika ONNX file-type detection. Independent community binding — not official, not endorsed by Google.</description>
 
     <dependencies>

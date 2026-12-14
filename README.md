@@ -1,4 +1,4 @@
-# magika-java
+# Magika for Java
 
 Clean-room Java binding for [Google Magika](https://github.com/google/magika)
 file-type detection. **Independent community binding — not official, not
@@ -331,3 +331,8 @@ bundled-model provenance including upstream commit SHA and file SHA-256.
 Apache License 2.0. See [`LICENSE`](./LICENSE). Upstream `LICENSE` and
 `NOTICE` are vendored verbatim under
 `magika-java/src/main/resources/dev/jcputney/magika/models/standard_v3_3/`.
+
+## Trademarks
+
+Java is a registered trademark of Oracle and/or its affiliates.
+Oracle does not sponsor or endorse this independent project.

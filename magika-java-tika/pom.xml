@@ -12,8 +12,8 @@
     <artifactId>magika-java-tika</artifactId>
     <packaging>jar</packaging>
 
-    <name>magika-java Tika adapter</name>
-    <description>Apache Tika Detector adapter backed by embedded magika-java.</description>
+    <name>Magika for Java Tika Adapter</name>
+    <description>Apache Tika Detector adapter backed by the embedded Magika binding.</description>
 
     <dependencies>
         <dependency>

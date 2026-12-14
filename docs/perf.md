@@ -1,4 +1,4 @@
-# magika-java — Performance Benchmarks
+# Magika for Java — Performance Benchmarks
 
 JMH-based microbenchmarks measuring `Magika` detection latency across the public
 entry points (`identifyBytes`, `identifyPath`, `identifyStream`, `identifyPaths`)
@@ -79,7 +79,7 @@ After the first iteration the OS page cache is hot. The reported numbers reflect
 
 ### No upstream comparison harness
 
-These benchmarks measure magika-java alone. Comparing to upstream Python's `magika.identify_paths(...)` or to the Rust binary requires a separate harness with matching fixtures, matching ORT versions, matching CPU, and a careful JVM-warmup-vs-Python-startup methodology. That's a follow-up — not in scope here.
+These benchmarks measure Magika for Java alone. Comparing to upstream Python's `magika.identify_paths(...)` or to the Rust binary requires a separate harness with matching fixtures, matching ORT versions, matching CPU, and a careful JVM-warmup-vs-Python-startup methodology. That's a follow-up — not in scope here.
 
 ### Why no CI gating
 
