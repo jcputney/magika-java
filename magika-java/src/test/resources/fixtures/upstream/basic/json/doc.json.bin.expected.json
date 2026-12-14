@@ -1,0 +1,16 @@
+{
+  "dl": {
+    "label": "json",
+    "overwriteReason": "NONE",
+    "score": 0.863260805606842
+  },
+  "output": {
+    "label": "json",
+    "overwriteReason": "NONE",
+    "score": 0.863260805606842
+  },
+  "score": 0.863260805606842,
+  "status": "ok",
+  "upstream_magika_git_sha": "9f225aa480e675af44343b9160f077073ed1b752",
+  "upstream_magika_version": "1.0.3"
+}

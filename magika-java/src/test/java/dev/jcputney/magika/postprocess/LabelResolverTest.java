@@ -23,6 +23,7 @@ import dev.jcputney.magika.OverwriteReason;
 import dev.jcputney.magika.PredictionMode;
 import dev.jcputney.magika.config.ContentTypeInfo;
 import dev.jcputney.magika.config.ContentTypeRegistry;
+import dev.jcputney.magika.config.MagikaConfigLoader;
 import dev.jcputney.magika.config.ThresholdConfig;
 import dev.jcputney.magika.inference.InferenceResult;
 import java.util.List;
@@ -55,6 +56,24 @@ class LabelResolverTest {
       List.of(), false),
     new ContentTypeInfo("randomtxt", "text", "text/plain", "Random text",
       List.of(), true)));
+
+  @Test
+  void everyModelLabelResolvesAtFullConfidence() {
+    String root = "/dev/jcputney/magika/models/standard_v3_3/";
+    ThresholdConfig cfg = MagikaConfigLoader.loadThresholdConfig(root + "config.min.json");
+    ContentTypeRegistry registry = MagikaConfigLoader.loadRegistry(root + "content_types_kb.json");
+    List<String> labels = cfg.targetLabelsSpace();
+    assertThat(labels).hasSize(214).doesNotHaveDuplicates();
+    for (int index = 0; index < labels.size(); index++) {
+      String label = labels.get(index);
+      float[] scores = new float[labels.size()];
+      scores[index] = 1;
+      ResolvedLabels result = LabelResolver.resolve(new InferenceResult(scores, label, 1f),
+        cfg, PredictionMode.DEFAULT, registry);
+      assertThat(result.dlLabel().label()).isEqualTo(label);
+      assertThat(result.outputLabel().label()).isEqualTo(cfg.overwriteMap().getOrDefault(label, label));
+    }
+  }
 
   @Test
   void above_threshold_with_no_overwrite() {

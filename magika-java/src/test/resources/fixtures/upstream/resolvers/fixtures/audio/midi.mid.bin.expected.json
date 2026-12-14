@@ -1,0 +1,16 @@
+{
+  "dl": {
+    "label": "midi",
+    "overwriteReason": "NONE",
+    "score": 0.977957546710968
+  },
+  "output": {
+    "label": "midi",
+    "overwriteReason": "NONE",
+    "score": 0.977957546710968
+  },
+  "score": 0.977957546710968,
+  "status": "ok",
+  "upstream_magika_git_sha": "9f225aa480e675af44343b9160f077073ed1b752",
+  "upstream_magika_version": "1.0.3"
+}
