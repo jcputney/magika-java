@@ -171,10 +171,12 @@ try (MagikaTikaDetector detector = MagikaTikaDetector.builder().build();
 }
 ```
 
-With the two-argument method, unknown / empty / `application/octet-stream` detections return
-`null` so Tika composite detector chains can continue. Detection metadata is
-written under Tika-compatible `magika:*` keys such as `magika:label`,
-`magika:mime_type`, `magika:group`, and `magika:score`.
+By default, the two-argument method returns `null` for unknown, empty or
+`application/octet-stream` results so composite detector chains can continue.
+Set `unknownHandling(MagikaTikaDetector.UnknownHandling.OCTET_STREAM)` to
+return `MediaType.OCTET_STREAM` instead. Unless you set `emitMetadata(false)`,
+the method writes `magika:*` keys such as `magika:label`, `magika:mime_type`,
+`magika:group` and `magika:score` to the supplied metadata.
 
 #### Tika 4 (development snapshot)
 
