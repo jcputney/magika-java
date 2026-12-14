@@ -1,0 +1,16 @@
+{
+  "dl": {
+    "label": "ini",
+    "overwriteReason": "NONE",
+    "score": 0.9998273253440857
+  },
+  "output": {
+    "label": "ini",
+    "overwriteReason": "NONE",
+    "score": 0.9998273253440857
+  },
+  "score": 0.9998273253440857,
+  "status": "ok",
+  "upstream_magika_git_sha": "9f225aa480e675af44343b9160f077073ed1b752",
+  "upstream_magika_version": "1.0.3"
+}

@@ -1,0 +1,16 @@
+{
+  "dl": {
+    "label": "mp3",
+    "overwriteReason": "NONE",
+    "score": 0.9999969005584717
+  },
+  "output": {
+    "label": "mp3",
+    "overwriteReason": "NONE",
+    "score": 0.9999969005584717
+  },
+  "score": 0.9999969005584717,
+  "status": "ok",
+  "upstream_magika_git_sha": "9f225aa480e675af44343b9160f077073ed1b752",
+  "upstream_magika_version": "1.0.3"
+}

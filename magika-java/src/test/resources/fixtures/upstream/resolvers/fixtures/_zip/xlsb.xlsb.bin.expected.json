@@ -1,0 +1,16 @@
+{
+  "dl": {
+    "label": "xlsb",
+    "overwriteReason": "NONE",
+    "score": 0.9708050489425659
+  },
+  "output": {
+    "label": "xlsb",
+    "overwriteReason": "NONE",
+    "score": 0.9708050489425659
+  },
+  "score": 0.9708050489425659,
+  "status": "ok",
+  "upstream_magika_git_sha": "9f225aa480e675af44343b9160f077073ed1b752",
+  "upstream_magika_version": "1.0.3"
+}

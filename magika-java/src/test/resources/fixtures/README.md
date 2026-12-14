@@ -1,7 +1,7 @@
 # Parity fixtures
 
-35 upstream-anchored fixtures for the `UpstreamParityIT` parity harness
-(30 v0.1 + 5 added in Plan 02-02 for TEST-11/12/13).
+130 upstream-anchored fixtures for the `UpstreamParityIT` parity harness
+(35 original, 86 upstream and 9 edge-case regressions).
 Every fixture has clear Apache 2.0 or public-domain provenance; every
 fixture has a sibling `<name>.<ext>.expected.json` file generated from
 the pinned upstream Magika Python package.
@@ -67,7 +67,7 @@ checked-in script (project rule: no helper scripts / CLI utilities).
      uppercase to match our Java `OverwriteReason` enum names.
    - `status` is the verbatim upstream Python `MagikaResult.status.value`
      — lowercase snake_case (`"ok"` | `"file_not_found_error"` |
-     `"permission_error"` | `"unknown"`). All 35 fixtures land as `"ok"`
+     `"permission_error"` | `"unknown"`). All 130 fixtures land as `"ok"`
      because all paths are present and readable. The Java enum `Status`
      mirrors these values via `@JsonProperty` (REF-01 / Plan 03-01 — see
      A-01). If any regenerated sidecar carries a non-OK status, the
@@ -115,7 +115,19 @@ MEDIUM: dl=ignorefile output=ignorefile reason=none score=0.7463
 HIGH:   dl=ignorefile output=txt        reason=low_confidence score=0.7463  <-- diverges
 ```
 
-## Per-fixture provenance
+## Additional fixtures in 0.6.0
+
+- `upstream/` contains unmodified bytes from [Google Magika tests_data](https://github.com/google/magika/tree/90e8d6fe2488e3b32efaacd85a278846f5c89303/tests_data)
+  under the upstream Apache 2.0 license (see the vendored model LICENSE).
+  Strip the final `.bin` suffix to locate each original file. These samples
+  are used only for regression testing. A directory name describes the
+  source, not the expected model output.
+- `regression/` contains truncated prefixes of the original fixtures
+  (PNG 13 bytes, PDF 27, ZIP 19 and TAR 511) and synthetic malformed JSON,
+  incomplete UTF-8, whitespace, NUL-prefix and strip-boundary inputs.
+  The sidecars record actual Python predictions, including fallbacks.
+
+## Original fixture provenance
 
 | Fixture | Source | License | Dimensions exercised |
 |---------|--------|---------|---------------------|
@@ -155,7 +167,7 @@ HIGH:   dl=ignorefile output=txt        reason=low_confidence score=0.7463  <-- 
 | `edge/best-guess-1.bin` | 14 bytes `void main(){}\n` (Dart-shaped fragment, intentionally too short for confident classification); pinned oracle scores `dl=dart @ 0.1608` | Public domain | **TEST-13 #1 (Plan 02-02)**: BEST_GUESS keeps `output=dart NONE` (threshold 0.0); under HIGH the same bytes fall back to `output=txt LOW_CONFIDENCE` |
 | `edge/best-guess-2.bin` | 12 bytes `192.168.0.1\n` (single IP-address line); pinned oracle scores `dl=csv @ 0.1888` | Public domain | **TEST-13 #2 (Plan 02-02)**: BEST_GUESS keeps `output=csv NONE` (threshold 0.0); under HIGH the same bytes fall back to `output=txt LOW_CONFIDENCE` |
 
-## Dimension coverage summary
+## Original dimension coverage summary
 
 Maps to `01-VALIDATION.md` §"Validation Dimensions":
 
@@ -166,7 +178,7 @@ Maps to `01-VALIDATION.md` §"Validation Dimensions":
 - **lstrip byte set:** `edge/one-space.txt` (strips), `edge/nbsp-prefix.txt` (NBSP does NOT strip — Pitfall 3 regression).
 - **Overwrite map:** `edge/random-bytes.bin` (`randombytes → unknown`, OVERWRITE_MAP) and `edge/randomtxt.bin` (`randomtxt → txt`, OVERWRITE_MAP — Plan 02-02 TEST-11). Both overwrite-map entries from `config.min.json` now have a parity fixture.
 - **Threshold branches:** `edge/at-threshold.bin` and `edge/nbsp-prefix.txt` land LOW_CONFIDENCE (score < per-type threshold, output falls back to `txt`).
-- **Prediction mode:** Plan 02-02 (TEST-12 / TEST-13) added 4 mode-divergent fixtures (`edge/medium-confidence-{1,2}.bin` under MEDIUM_CONFIDENCE; `edge/best-guess-{1,2}.bin` under BEST_GUESS). The remaining 30 v0.1 fixtures plus `edge/randomtxt.bin` exercise default HIGH_CONFIDENCE. `UpstreamParityIT` exposes three Magika singletons (`MAGIKA_HIGH`, `MAGIKA_MEDIUM`, `MAGIKA_BEST`) and routes fixtures by filename prefix.
+- **Prediction mode:** Plan 02-02 (TEST-12 / TEST-13) added 4 mode-divergent fixtures (`edge/medium-confidence-{1,2}.bin` under MEDIUM_CONFIDENCE; `edge/best-guess-{1,2}.bin` under BEST_GUESS). All other fixtures exercise default HIGH_CONFIDENCE. `UpstreamParityIT` exposes three Magika singletons (`MAGIKA_HIGH`, `MAGIKA_MEDIUM`, `MAGIKA_BEST`) and routes fixtures by filename prefix.
 
 ## Flags / caveats
 

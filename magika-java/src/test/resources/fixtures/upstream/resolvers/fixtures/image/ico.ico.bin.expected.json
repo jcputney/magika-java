@@ -1,0 +1,16 @@
+{
+  "dl": {
+    "label": "ico",
+    "overwriteReason": "NONE",
+    "score": 0.9848850965499878
+  },
+  "output": {
+    "label": "ico",
+    "overwriteReason": "NONE",
+    "score": 0.9848850965499878
+  },
+  "score": 0.9848850965499878,
+  "status": "ok",
+  "upstream_magika_git_sha": "9f225aa480e675af44343b9160f077073ed1b752",
+  "upstream_magika_version": "1.0.3"
+}

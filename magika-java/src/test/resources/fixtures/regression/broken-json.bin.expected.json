@@ -1,0 +1,16 @@
+{
+  "dl": {
+    "label": "javascript",
+    "overwriteReason": "NONE",
+    "score": 0.418308824300766
+  },
+  "output": {
+    "label": "txt",
+    "overwriteReason": "LOW_CONFIDENCE",
+    "score": 0.418308824300766
+  },
+  "score": 0.418308824300766,
+  "status": "ok",
+  "upstream_magika_git_sha": "9f225aa480e675af44343b9160f077073ed1b752",
+  "upstream_magika_version": "1.0.3"
+}
