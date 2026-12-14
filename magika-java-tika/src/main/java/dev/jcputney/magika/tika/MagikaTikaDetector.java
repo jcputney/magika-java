@@ -17,11 +17,11 @@
 package dev.jcputney.magika.tika;
 
 import dev.jcputney.magika.DetectedContentType;
+import dev.jcputney.magika.InvalidInputException;
 import dev.jcputney.magika.Magika;
 import dev.jcputney.magika.MagikaException;
 import dev.jcputney.magika.PredictionMode;
 import dev.jcputney.magika.Status;
-import java.io.ByteArrayOutputStream;
 import java.io.Closeable;
 import java.io.IOException;
 import java.io.InputStream;
@@ -174,7 +174,7 @@ public final class MagikaTikaDetector implements Detector, AutoCloseable {
     Magika local = ensureMagika();
     DetectedContentType detected;
     try {
-      detected = local.detectBytes(readPreservingMark(input, maxInputBytes));
+      detected = detectPreservingMark(local, input, maxInputBytes);
     } catch (MagikaException | IllegalStateException e) {
       if (output != null) {
         output.set(MAGIKA_STATUS, "error");
@@ -206,40 +206,27 @@ public final class MagikaTikaDetector implements Detector, AutoCloseable {
     }
     synchronized (this) {
       if (magika == null) {
-        magika = Magika.builder().predictionMode(predictionMode).build();
+        magika = Magika.builder().predictionMode(predictionMode).maxBufferBytes(maxInputBytes).build();
       }
       return magika;
     }
   }
 
-  private static byte[] readPreservingMark(InputStream input, long maxBytes) throws IOException {
-    if (!input.markSupported()) {
-      return readBounded(input, maxBytes);
+  private static DetectedContentType detectPreservingMark(Magika local, InputStream input,
+    long maxBytes) throws IOException {
+    if (input.markSupported()) {
+      input.mark((int) Math.min(maxBytes, Integer.MAX_VALUE - 1L) + 1);
     }
-    // Include the single byte used to distinguish exact-length from oversized input.
-    input.mark((int) Math.min(maxBytes, Integer.MAX_VALUE - 1L) + 1);
-    // Keep the read exception primary if resetting the stream also fails.
-    try (Closeable reset = input::reset) {
-      return readBounded(input, maxBytes);
-    }
-  }
-
-  private static byte[] readBounded(InputStream input, long maxBytes) throws IOException {
-    if (maxBytes >= Long.MAX_VALUE) {
-      return input.readAllBytes();
-    }
-    ByteArrayOutputStream out = new ByteArrayOutputStream();
-    byte[] chunk = new byte[8192];
-    long total = 0L;
-    int read;
-    while ((read = input.read(chunk, 0, (int) Math.min(chunk.length, maxBytes - total + 1))) != -1) {
-      total += read;
-      if (total > maxBytes) {
-        throw new IOException("input exceeds maxInputBytes=" + maxBytes);
+    try (Closeable reset = input.markSupported() ? input::reset : null) {
+      try {
+        return local.detectStream(input);
+      } catch (InvalidInputException e) {
+        if (e.getCause() instanceof IOException io) {
+          throw io;
+        }
+        throw new IOException("input exceeds maxInputBytes=" + maxBytes, e);
       }
-      out.write(chunk, 0, read);
     }
-    return out.toByteArray();
   }
 
   private static void writeMetadata(

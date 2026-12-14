@@ -19,11 +19,18 @@ package dev.jcputney.magika;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import dev.jcputney.magika.io.ByteWindowExtractor;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.channels.SeekableByteChannel;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.Random;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 /**
  * Verifies the {@link MagikaBuilder#maxBufferBytes(long)} cap on caller-supplied
@@ -35,8 +42,64 @@ import org.junit.jupiter.api.Test;
 class MagikaInputCapIT {
 
   @Test
+  void edgesMatchBytesAcrossBoundaries(
+    @TempDir
+    Path dir) throws Exception {
+    Path file = dir.resolve("data");
+    try (Magika m = Magika.create()) {
+      for (int size : new int[] {0, 1, 7, 8, 4095, 4096, 4097, 8191, 8192, 8193, 12287, 12288, 65003}) {
+        byte[] bytes = new byte[size];
+        new Random(size).nextBytes(bytes);
+        Files.write(file, bytes);
+        MagikaResult expected = m.identifyBytes(bytes);
+        assertThat(m.identifyPath(file)).isEqualTo(expected);
+        InputStream fragmented = new ByteArrayInputStream(bytes) {
+          @Override
+          public synchronized int read(byte[] b, int off, int len) {
+            return super.read(b, off, Math.min(17, len));
+          }
+        };
+        assertThat(m.identifyStream(fragmented)).isEqualTo(expected);
+        try (SeekableByteChannel ch = Files.newByteChannel(file)) {
+          ch.position(3);
+          assertThat(m.identifyChannel(ch)).isEqualTo(expected);
+          assertThat(m.detectChannel(ch)).isEqualTo(m.detectBytes(bytes));
+          assertThat(m.verifyChannel(ch, ExpectedContentTypes.IMAGE))
+            .isEqualTo(m.verifyBytes(bytes, ExpectedContentTypes.IMAGE));
+          assertThat(ch.position()).isEqualTo(3);
+        }
+      }
+    }
+  }
+
+  @Test
+  void rollingTailRetainsExactRawBytesAndHonorsLimit() throws Exception {
+    byte[] bytes = new byte[100003];
+    new Random(42).nextBytes(bytes);
+    byte[] sample = ByteWindowExtractor.sample(new ByteArrayInputStream(bytes), 4096, bytes.length);
+    assertThat(sample).hasSize(8192);
+    assertThat(Arrays.copyOf(sample, 4096)).isEqualTo(Arrays.copyOf(bytes, 4096));
+    assertThat(Arrays.copyOfRange(sample, 4096, 8192))
+      .isEqualTo(Arrays.copyOfRange(bytes, bytes.length - 4096, bytes.length));
+    CountingInputStream counted = new CountingInputStream(bytes);
+    assertThatThrownBy(() -> ByteWindowExtractor.sample(counted, 4096, 9001))
+      .isInstanceOf(InvalidInputException.class);
+    assertThat(counted.totalRead()).isEqualTo(9002);
+  }
+
+  @Test
+  void strippedLeadingBlockPreservesUtf8Fallback() {
+    byte[] bytes = new byte[65536];
+    Arrays.fill(bytes, (byte) ' ');
+    bytes[4095] = (byte) 0xff;
+    try (Magika m = Magika.create()) {
+      assertThat(m.identifyStream(new ByteArrayInputStream(bytes))).isEqualTo(m.identifyBytes(bytes));
+    }
+  }
+
+  @Test
   void identifyStream_default_cap_is_unlimited_and_preserves_parity() {
-    // Default builder leaves maxBufferBytes at Long.MAX_VALUE — readAllBytes() path, no cap.
+    // Default builder leaves maxBufferBytes at Long.MAX_VALUE (no cap).
     // 64 KiB of zeros is well under any practical cap; this asserts default behavior is
     // unchanged (the underlying byte[] reaches identifyInternal and the model runs).
     byte[] payload = new byte[64 * 1024];
@@ -79,12 +142,7 @@ class MagikaInputCapIT {
     try (Magika m = Magika.builder().maxBufferBytes(cap).build()) {
       assertThatThrownBy(() -> m.identifyStream(counting))
         .isInstanceOf(InvalidInputException.class);
-      // Cap is 1024; chunk size in readBounded is 8 KiB so we consume one 8 KiB chunk before
-      // detecting the overflow. We assert we did NOT read all 16 KiB — that would mean the cap
-      // is checked AFTER the full read which is exactly the OOM bug we're guarding against.
-      assertThat(counting.totalRead())
-        .as("readBounded must abort before consuming the full stream once cap is exceeded")
-        .isLessThanOrEqualTo(8192L + 8192L); // at most two chunks
+      assertThat(counting.totalRead()).isEqualTo(cap + 1);
     }
   }
 

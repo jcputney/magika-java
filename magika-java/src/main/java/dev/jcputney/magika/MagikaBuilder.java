@@ -50,12 +50,9 @@ public final class MagikaBuilder {
   }
 
   /**
-   * Caps the number of bytes the library will buffer when reading from a caller-supplied
-   * {@link java.io.InputStream}. Defaults to {@link Long#MAX_VALUE} (unlimited) which preserves
-   * upstream-Python parity — every fixture continues to pass byte-for-byte. Configured callers
-   * (Tika operators behind upload pipelines, anyone routing untrusted bytes through
-   * {@link Magika#identifyStream}) trade an OOM / blocked-thread for an
-   * {@link InvalidInputException} when the cap is exceeded.
+   * Limits total stream length, independently of the bounded sample size. The default is
+   * unlimited. At most one additional byte is read to distinguish exact-length input from
+   * overflow, which raises {@link InvalidInputException}. Configure timeouts at the source.
    *
    * @param bytes positive byte cap, or {@link Long#MAX_VALUE} to disable
    * @throws IllegalArgumentException if {@code bytes < 1}
