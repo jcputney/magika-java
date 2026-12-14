@@ -7,8 +7,8 @@
     <version>0.4.1-SNAPSHOT</version>
     <packaging>pom</packaging>
 
-    <name>magika-java parent</name>
-    <description>Parent reactor for magika-java and optional integrations.</description>
+    <name>Magika for Java Parent</name>
+    <description>Parent reactor for the Magika binding and optional integrations.</description>
     <url>https://github.com/jcputney/magika-java</url>
     <inceptionYear>2026</inceptionYear>
 

@@ -1,4 +1,4 @@
-# Model Card — magika-java
+# Model Card — Magika for Java
 
 ## Bundled model: standard_v3_3
 
