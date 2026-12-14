@@ -43,11 +43,11 @@ jobs:
       #      stays out of this directory by construction.
       - name: Resolve runtime dependencies
         run: |
-          mvn -B -ntp -DskipTests \
+          mvn -B -ntp -DskipTests -Dinvoker.skip=true \
             -Dspotless.check.skip=true \
             -Dlicense.skip=true \
             install
-          mvn -B -ntp -DskipTests \
+          mvn -B -ntp -DskipTests -Dinvoker.skip=true \
             -Dspotless.check.skip=true \
             -Dlicense.skip=true \
             dependency:copy-dependencies \
@@ -80,6 +80,7 @@ jobs:
           out: 'target'
           args: >
             --scan magika-java-tika/target/depcheck-deps
+            --scan magika-java-cli/target/depcheck-deps
             --format SARIF
             --failOnCVSS 7
             --nvdApiKey ${{ secrets.NVD_API_KEY }}

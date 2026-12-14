@@ -49,6 +49,26 @@ declare `requires dev.jcputney.magika;` in your `module-info.java`. Only the
 public API package is exported — the `inference`, `postprocess`, `io`, `config`,
 and `model` subpackages are encapsulated.
 
+### Standalone CLI
+
+Download the CLI ZIP from [Releases](https://github.com/jcputney/magika-java/releases)
+and extract it with its `lib/` directory intact. Use Java 17 or later.
+From the extracted directory, run
+
+```sh
+bin/magika-java identify document.pdf
+bin/magika-java identify --recursive --json ./uploads
+bin/magika-java verify --allow image/png,image/jpeg photo.jpg
+java -jar magika-java-cli.jar identify -- file-with-any-name
+```
+
+The JAR command also works on Windows. For a local build run
+`mvn -pl magika-java-cli -am package` and use the versioned JAR under
+`magika-java-cli/target/`. JSON output is one object per file. Diagnostics
+go to stderr. Exit codes are 0 for success, 1 for an allowlist mismatch
+and 2 for usage or input errors. Errors take precedence over mismatches.
+Use `--` before filenames beginning with a dash.
+
 ### Your first call
 
 ```java

@@ -15,6 +15,7 @@
     <modules>
         <module>magika-java</module>
         <module>magika-java-tika</module>
+        <module>magika-java-cli</module>
     </modules>
 
     <scm>

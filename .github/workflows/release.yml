@@ -157,7 +157,7 @@ jobs:
           # SBOM means the central profile didn't run cyclonedx (broken release
           # config) and we'd rather fail here with a precise path than later
           # when `gh release create` chokes on an unexpanded glob.
-          for module in magika-java magika-java-tika; do
+          for module in magika-java magika-java-tika magika-java-cli; do
             for fmt in json xml; do
               src="target/checkout/${module}/target/bom.${fmt}"
               if [ -f "$src" ]; then
@@ -170,7 +170,7 @@ jobs:
           done
           # Main JARs (for build-provenance attestation; sources/javadoc skipped
           # — attesting the primary artifact is what consumers verify against).
-          for module in magika-java magika-java-tika; do
+          for module in magika-java magika-java-tika magika-java-cli; do
             jar="target/checkout/${module}/target/${module}-${RELEASE_VERSION}.jar"
             if [ -f "$jar" ]; then
               cp "$jar" "release-assets/"
@@ -183,12 +183,22 @@ jobs:
             echo "::error::Required release artifacts are missing (see errors above); aborting before GitHub Release"
             exit 1
           fi
+          # Keep dependency JARs intact, including ORT's platform-specific resources.
+          dist="magika-java-cli-${RELEASE_VERSION}"
+          mkdir "$dist"
+          cp -R target/checkout/magika-java-cli/{bin,target/lib} "$dist/"
+          cp "release-assets/$dist.jar" "$dist/magika-java-cli.jar"
+          cp LICENSE README.md "$dist/"
+          "$dist/bin/magika-java" verify --allow image/png magika-java/src/test/resources/fixtures/images/sample.png
+          zip -qr "release-assets/$dist.zip" "$dist"
           ls -la release-assets/
 
-      - name: Attest build provenance for JARs
+      - name: Attest build provenance for JARs and CLI archive
         uses: actions/attest@v4
         with:
-          subject-path: 'release-assets/*.jar'
+          subject-path: |
+            release-assets/*.jar
+            release-assets/*.zip
 
       - name: Attest magika-java SBOM
         uses: actions/attest@v4
@@ -201,6 +211,12 @@ jobs:
         with:
           subject-path: 'release-assets/magika-java-tika-${{ env.RELEASE_VERSION }}.jar'
           sbom-path: 'release-assets/magika-java-tika-${{ env.RELEASE_VERSION }}-cyclonedx.json'
+
+      - name: Attest magika-java-cli SBOM
+        uses: actions/attest@v4
+        with:
+          subject-path: 'release-assets/magika-java-cli-${{ env.RELEASE_VERSION }}.jar'
+          sbom-path: 'release-assets/magika-java-cli-${{ env.RELEASE_VERSION }}-cyclonedx.json'
 
       - name: Extract CHANGELOG section + create GitHub Release
         run: |
@@ -266,7 +282,10 @@ jobs:
             "release-assets/magika-java-${RELEASE_VERSION}-cyclonedx.json" \
             "release-assets/magika-java-${RELEASE_VERSION}-cyclonedx.xml" \
             "release-assets/magika-java-tika-${RELEASE_VERSION}-cyclonedx.json" \
-            "release-assets/magika-java-tika-${RELEASE_VERSION}-cyclonedx.xml"
+            "release-assets/magika-java-tika-${RELEASE_VERSION}-cyclonedx.xml" \
+            "release-assets/magika-java-cli-${RELEASE_VERSION}-cyclonedx.json" \
+            "release-assets/magika-java-cli-${RELEASE_VERSION}-cyclonedx.xml" \
+            "release-assets/magika-java-cli-${RELEASE_VERSION}.zip"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
