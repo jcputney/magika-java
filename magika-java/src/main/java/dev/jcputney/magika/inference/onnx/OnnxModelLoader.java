@@ -53,7 +53,7 @@ public final class OnnxModelLoader {
 
   /**
    * SHA-256 of the committed {@code model.onnx} bytes at the pinned upstream SHA
-   * {@code 363a44183a6f300d5d7143d94a19e6a841671650}. Mirrors {@code docs/MODEL_CARD.md} and
+   * {@code 90e8d6fe2488e3b32efaacd85a278846f5c89303}. Mirrors {@code docs/MODEL_CARD.md} and
    * {@code docs/algorithm-notes.md} §Model SHA-256; all three must match.
    */
   public static final String EXPECTED_SHA256 =

@@ -100,6 +100,24 @@ class MagikaConfigLoaderTest {
   }
 
   @Test
+  void bundled_registry_covers_model_labels_and_refreshed_mime_types() {
+    String root = "/dev/jcputney/magika/models/standard_v3_3/";
+    ContentTypeRegistry registry = MagikaConfigLoader.loadRegistry(root + "content_types_kb.json");
+    ThresholdConfig config = MagikaConfigLoader.loadThresholdConfig(root + "config.min.json");
+
+    assertThat(registry.byLabel()).hasSize(480);
+    assertThat(registry.byLabel().keySet()).containsAll(config.targetLabelsSpace());
+    assertThat(registry.get("sqlite").mimeType()).isEqualTo("application/vnd.sqlite3");
+    assertThat(registry.get("rar").mimeType()).isEqualTo("application/vnd.rar");
+    assertThat(registry.get("tsv").mimeType()).isEqualTo("text/tab-separated-values");
+    assertThat(registry.get("emf").mimeType()).isEqualTo("image/emf");
+    assertThat(registry.get("ocaml").mimeType()).isEqualTo("text/ocaml");
+    assertThat(registry.get("xlsb").mimeType())
+      .isEqualTo("application/vnd.ms-excel.sheet.binary.macroEnabled.12");
+    assertThat(registry.get("proteindb").mimeType()).isNull();
+  }
+
+  @Test
   void loads_content_types_registry() {
     ContentTypeRegistry registry = MagikaConfigLoader.loadRegistry(
       "/dev/jcputney/magika/content-types-minimal.json");

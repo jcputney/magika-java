@@ -599,8 +599,8 @@ Python CLI (D-05, D-06).
 
 Bundled `model.onnx` SHA-256: `fe2d2eb49c5f88a9e0a6c048e15d6ffdf86235519c2afc535044de433169ec8c`.
 
-Vendored in Plan 4 from `google/magika` upstream commit
-`363a44183a6f300d5d7143d94a19e6a841671650` (2026-04-24). The same digest
+Verified against `google/magika` upstream commit
+`90e8d6fe2488e3b32efaacd85a278846f5c89303` (2026-12-14). The same digest
 appears in three load-bearing places; they must match byte-for-byte:
 
 1. This document (§Model SHA-256) — the canonical algorithm-notes reference.
@@ -630,14 +630,14 @@ model directory, is shared across model versions, and carries the `.min.json`
 suffix. `assets/models/standard_v3_3/` contains `config.min.json`,
 `metadata.json`, `model.onnx`, and `README.md` — no `content_types_kb*.json`.
 
-Upstream fetch (2026-04-24): file is **44 KiB**, contains **353 content-type
+Upstream fetch (2026-12-14): file is **102 KiB**, contains **480 content-type
 entries** keyed by label name. Top-level JSON shape: `Map<String, Entry>`
 where the outer key is the content-type label (e.g. `"3gp"`, `"html"`,
-`"python"`) and the value is an object with five fields.
+`"python"`) and the value is an object with five metadata fields and four coverage flags.
 
-### Field-type map (verbatim from live fetch, 2026-04-24)
+### Fields retained by Java (upstream snapshot, 2026-12-14)
 
-| Field        | JSON type               | Java type (for Plan 3 `ContentTypeInfo` record)         | Null observed in 353 entries? |
+| Field        | JSON type               | Java type (for Plan 3 `ContentTypeInfo` record)         | Null observed in 480 entries? |
 |--------------|-------------------------|---------------------------------------------------------|-------------------------------|
 | `mime_type`  | string (nullable)       | `String`                                                | yes                           |
 | `group`      | string (nullable)       | `String`                                                | yes                           |
@@ -645,7 +645,7 @@ where the outer key is the content-type label (e.g. `"3gp"`, `"html"`,
 | `extensions` | array of string         | `List<String>`                                          | no (can be empty `[]`)        |
 | `is_text`    | boolean                 | `boolean`                                               | no                            |
 
-Sample entry (the `"3gp"` key, upstream-verbatim):
+Sample entry (the `"3gp"` key, after projecting metadata fields):
 
 ```json
 {
@@ -673,7 +673,7 @@ to match the bundled list-of-objects shape, NOT the upstream map-of-objects shap
 - `mime_type` is String
 
 This line is the grep target Plan 3's executor uses to decide the Jackson
-record declaration. All 353 upstream entries carry `mime_type` as a **scalar
+record declaration. All 480 upstream entries carry `mime_type` as a **scalar
 string** or `null`. **Zero** entries carry `mime_type` as a JSON array. Plan
 3's `ContentTypeInfo` record declares:
 
@@ -712,7 +712,7 @@ catches this at build time, not at first identify call.
 
 Upstream file: `assets/models/standard_v3_3/config.min.json`. This is the
 **singular** config JSON for the model (a single 2 KiB file). Fetched
-2026-04-24.
+2026-12-14.
 
 ### Top-level field-type map
 

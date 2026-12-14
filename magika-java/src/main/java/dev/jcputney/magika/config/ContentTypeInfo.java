@@ -25,8 +25,8 @@ import java.util.Objects;
  * record constructor; {@code -parameters} compile flag + explicit {@link JsonProperty} annotations
  * are both load-bearing per PITFALLS.md §Pitfall 9.
  *
- * <p>Per {@code docs/algorithm-notes.md} §"content_types_kb.json schema", upstream (2026-04-24
- * fetch) carries 353 entries. {@code mimeType}, {@code group}, and {@code description} are scalar
+ * <p>Per {@code docs/algorithm-notes.md} §"content_types_kb.json schema", upstream (2026-12-14
+ * fetch) carries 480 entries. {@code mimeType}, {@code group}, and {@code description} are scalar
  * {@code String} (nullable across upstream entries). {@code extensions} is always an array
  * (possibly empty). {@code is_text} is always a boolean.
  *
@@ -68,7 +68,7 @@ public record ContentTypeInfo(
    * branches" (DEBT-01 / WR-04 — relocated from {@link dev.jcputney.magika.ContentTypeLabel}).
    *
    * <p>Field values are byte-identical to the bundled {@code content_types_kb.min.json} row for
-   * label {@code "empty"} (oracle-pinned upstream {@code 363a44183a6f300d5d7143d94a19e6a841671650}).
+   * label {@code "empty"} (registry-pinned upstream {@code 90e8d6fe2488e3b32efaacd85a278846f5c89303}).
    * The v0.1 hardcoded description {@code "Empty file (size 0)"} drifted from the upstream
    * {@code "Empty file"}; Phase 2's ContentTypeLabelSentinelsTest surfaced the rot and this constant
    * is now the upstream-true value.

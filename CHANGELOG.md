@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-14
+
+### Changed
+
+- Refreshed the content-type registry from 353 to 480 entries. The bundled
+  `standard_v3_3` model and its 214 prediction labels are unchanged.
+- Review MIME allowlists before upgrading. SQLite now returns
+  `application/vnd.sqlite3`, RAR `application/vnd.rar`, TSV
+  `text/tab-separated-values`, EMF `image/emf`, OCaml `text/ocaml` and XLSB
+  `application/vnd.ms-excel.sheet.binary.macroEnabled.12`. The raw MIME
+  value for `proteindb` is now null. These changes also affect the Tika adapter.
+- Updated ONNX Runtime to 1.32.0, Jackson to 2.23.0, SLF4J to 2.0.20 and
+  the optional Tika adapter to Tika 3.3.2.
+- Regenerated 35 parity fixtures with Python Magika 1.0.3 and ONNX Runtime
+  1.32.0. All labels and overwrite reasons stayed the same.
+
 ## [0.4.0] - 2026-05-20
 
 ### Added
@@ -69,6 +85,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and in the `.planning/milestones/` archives. No `## [0.1.0]` / `## [0.2.0]` sections
   appear here by design — those versions had no external consumers.
 
-[Unreleased]: https://github.com/jcputney/magika-java/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/jcputney/magika-java/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/jcputney/magika-java/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/jcputney/magika-java/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/jcputney/magika-java/releases/tag/v0.3.0

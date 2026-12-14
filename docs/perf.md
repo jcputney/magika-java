@@ -98,6 +98,52 @@ GitHub Actions runners are ephemeral shared VMs with multi-tenant CPU contention
 
 ---
 
+## ONNX Runtime 1.32.0 measurements (2026-12-14)
+
+Linux x86-64, Intel Xeon Gold 6252 at 2.10 GHz, 32 visible processors,
+Amazon Corretto 17.0.20, JMH 1.37, CPU inference with `standard_v3_3`.
+All 24 benchmark cases ran with one fork, three warmups and five measurements.
+Each timed iteration lasted one second. The cold case uses single shots in a
+warmed JVM. Batch numbers cover the whole batch. The short run and high
+variance limit precision. The Apple baseline below used different hardware,
+so the difference cannot be attributed to the runtime upgrade.
+
+| Method | Fixture or batch size | Mode | Mean | JMH error (99.9%) | Unit |
+|---|---|---|---:|---:|---|
+| identifyBytes | synthetic:1B-sub-threshold | thrpt | 8,244,771.750 | ±12,071,842.260 | ops/s |
+| identifyBytes | images/sample.gif | thrpt | 65.641 | ±8.969 | ops/s |
+| identifyBytes | code/sample.java | thrpt | 65.826 | ±7.994 | ops/s |
+| identifyBytes | archives/sample.tar | thrpt | 67.704 | ±13.458 | ops/s |
+| identifyPath | images/sample.gif | thrpt | 67.547 | ±5.988 | ops/s |
+| identifyPath | code/sample.java | thrpt | 69.333 | ±20.126 | ops/s |
+| identifyPath | archives/sample.tar | thrpt | 63.320 | ±20.077 | ops/s |
+| identifyStream | images/sample.gif | thrpt | 61.896 | ±18.471 | ops/s |
+| identifyStream | code/sample.java | thrpt | 65.785 | ±9.276 | ops/s |
+| identifyStream | archives/sample.tar | thrpt | 64.507 | ±15.397 | ops/s |
+| identifyBytes | synthetic:1B-sub-threshold | avgt | 0.156 | ±0.299 | us/op |
+| identifyBytes | images/sample.gif | avgt | 15,576.638 | ±4,194.563 | us/op |
+| identifyBytes | code/sample.java | avgt | 14,962.791 | ±3,689.581 | us/op |
+| identifyBytes | archives/sample.tar | avgt | 15,576.171 | ±6,808.753 | us/op |
+| identifyPath | images/sample.gif | avgt | 15,100.720 | ±5,221.620 | us/op |
+| identifyPath | code/sample.java | avgt | 15,669.885 | ±10,668.945 | us/op |
+| identifyPath | archives/sample.tar | avgt | 15,832.731 | ±4,021.157 | us/op |
+| identifyPaths | 1 | avgt | 20.721 | ±9.829 | ms/op |
+| identifyPaths | 10 | avgt | 31.357 | ±30.646 | ms/op |
+| identifyPaths | 100 | avgt | 91.777 | ±53.724 | ms/op |
+| identifyStream | images/sample.gif | avgt | 15,373.991 | ±6,575.820 | us/op |
+| identifyStream | code/sample.java | avgt | 16,415.543 | ±11,933.607 | us/op |
+| identifyStream | archives/sample.tar | avgt | 15,673.582 | ±2,780.017 | us/op |
+| coldFirstCall | — | ss | 59.745 | ±23.640 | ms/op |
+
+To repeat from the repository root on Linux with JDK 17, run
+
+```bash
+mvn -B -ntp -pl magika-java -P perf test-compile dependency:build-classpath \
+  -Dmdep.outputFile=target/bench.cp
+java -cp "magika-java/target/test-classes:magika-java/target/classes:$(cat magika-java/target/bench.cp)" \
+  org.openjdk.jmh.Main -f 1 -wf 0 -wi 3 -i 5 -w 1s -r 1s -rf json -rff magika-java/target/jmh.json
+```
+
 ## Baseline
 
 The numbers below are a one-time reference snapshot, not a CI-verified contract. They exist

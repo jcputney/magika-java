@@ -5,10 +5,10 @@
 | Field | Value |
 |-------|-------|
 | Upstream repo | https://github.com/google/magika |
-| Upstream git SHA | `363a44183a6f300d5d7143d94a19e6a841671650` |
+| Upstream git SHA | `90e8d6fe2488e3b32efaacd85a278846f5c89303` |
 | Upstream source path | `assets/models/standard_v3_3/model.onnx` |
 | Upstream release | `main` (no release tag at this SHA) |
-| Vendoring date | `2026-04-24` |
+| Vendoring date | `2026-12-14` |
 | Committed file size | `3163737` bytes (~3.0 MB) |
 | Committed SHA-256 | `fe2d2eb49c5f88a9e0a6c048e15d6ffdf86235519c2afc535044de433169ec8c` |
 | License | Apache License 2.0 (upstream `LICENSE` vendored alongside as `dev/jcputney/magika/models/standard_v3_3/LICENSE`) |
@@ -20,7 +20,7 @@ Two JSON configuration files are vendored alongside `model.onnx`:
 | Resource | Upstream path | Upstream fetched size | Notes |
 |----------|---------------|-----------------------|-------|
 | `config.min.json` | `assets/models/standard_v3_3/config.min.json` | 2141 bytes | Byte-for-byte copy. 214 labels in `target_labels_space` at this SHA. |
-| `content_types_kb.json` | `assets/content_types_kb.min.json` | 44768 bytes | **Shape-transformed at vendor time** (see below). |
+| `content_types_kb.json` | `assets/content_types_kb.min.json` | 104837 bytes | **Shape-transformed at vendor time** (see below). |
 
 ### `content_types_kb.json` shape transformation
 
@@ -33,7 +33,12 @@ seam parses an **array** of entries with `label` as an explicit field:
 At vendor time (`curl` + one Python pass), the upstream map is flattened
 into the array shape. No field values are modified — only the outer-shape
 mapping is re-expressed as `{label, group, mime_type, description, extensions, is_text}`
-tuples. The committed file contains all 353 upstream content-type entries.
+tuples. The committed file contains all 480 upstream content-type entries.
+The four upstream coverage flags (`in_heuristics`, `in_resolvers`, `in_ml_model`,
+`vetoed_by_resolvers`) describe the upstream engine and are omitted.
+The Java model still predicts from 214 labels. The registry refresh does
+not add the native resolvers from Magika 2.0. For all 214 labels, the
+`is_text` flags used for low-confidence fallback are unchanged.
 
 ## Verification
 

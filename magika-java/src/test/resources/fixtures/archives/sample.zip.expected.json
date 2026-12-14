@@ -2,15 +2,15 @@
   "dl": {
     "label": "zip",
     "overwriteReason": "NONE",
-    "score": 0.9787057042121887
+    "score": 0.9787059426307678
   },
   "output": {
     "label": "zip",
     "overwriteReason": "NONE",
-    "score": 0.9787057042121887
+    "score": 0.9787059426307678
   },
-  "score": 0.9787057042121887,
+  "score": 0.9787059426307678,
   "status": "ok",
-  "upstream_magika_git_sha": "363a44183a6f300d5d7143d94a19e6a841671650",
-  "upstream_magika_version": "1.0.2"
+  "upstream_magika_git_sha": "9f225aa480e675af44343b9160f077073ed1b752",
+  "upstream_magika_version": "1.0.3"
 }
