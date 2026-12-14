@@ -1,31 +1,11 @@
 [
   {
-    "label": "3gp",
-    "group": "video",
-    "mime_type": "video/3gpp",
-    "description": "3GPP multimedia file",
-    "extensions": [
-      "3gp"
-    ],
-    "is_text": false
-  },
-  {
     "label": "3ds",
-    "group": "unknown",
+    "group": "executable",
     "mime_type": "application/octet-stream",
-    "description": "Nintendo 3DS roms",
+    "description": "Nintendo 3DS ROM",
     "extensions": [
       "3ds"
-    ],
-    "is_text": false
-  },
-  {
-    "label": "3dsx",
-    "group": "unknown",
-    "mime_type": "application/octet-stream",
-    "description": "Nintendo 3DS homebrew",
-    "extensions": [
-      "3dsx"
     ],
     "is_text": false
   },
@@ -36,6 +16,26 @@
     "description": "3D studio Max",
     "extensions": [
       "3ds"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "3dsx",
+    "group": "executable",
+    "mime_type": "application/octet-stream",
+    "description": "Nintendo 3DS homebrew",
+    "extensions": [
+      "3dsx"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "3gp",
+    "group": "video",
+    "mime_type": "video/3gpp",
+    "description": "3GPP multimedia file",
+    "extensions": [
+      "3gp"
     ],
     "is_text": false
   },
@@ -51,11 +51,22 @@
   },
   {
     "label": "abnf",
-    "group": null,
+    "group": "code",
     "mime_type": "text/plain",
-    "description": "augmented Backus–Naur form",
+    "description": "augmented Backus\u2013Naur form",
     "extensions": [
       "abnf"
+    ],
+    "is_text": true
+  },
+  {
+    "label": "access",
+    "group": "application",
+    "mime_type": null,
+    "description": "Microsoft Access database",
+    "extensions": [
+      "accdb",
+      "mdb"
     ],
     "is_text": false
   },
@@ -74,12 +85,15 @@
     "group": "code",
     "mime_type": "text/x-ada",
     "description": "ADA source",
-    "extensions": [],
-    "is_text": false
+    "extensions": [
+      "adb",
+      "ads"
+    ],
+    "is_text": true
   },
   {
     "label": "aff",
-    "group": null,
+    "group": "text",
     "mime_type": "text/plain",
     "description": "Hunspell Affix",
     "extensions": [
@@ -99,13 +113,23 @@
   },
   {
     "label": "aidl",
-    "group": null,
+    "group": "code",
     "mime_type": "text/plain",
     "description": "Android Interface Definition Language",
     "extensions": [
       "aidl"
     ],
     "is_text": true
+  },
+  {
+    "label": "alembic",
+    "group": "image",
+    "mime_type": null,
+    "description": "Alembic geometry cache",
+    "extensions": [
+      "abc"
+    ],
+    "is_text": false
   },
   {
     "label": "algol68",
@@ -119,11 +143,21 @@
   },
   {
     "label": "ani",
-    "group": null,
+    "group": "image",
     "mime_type": "application/x-navi-animation",
     "description": "Animated cursor",
     "extensions": [
       "ani"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "aout",
+    "group": "executable",
+    "mime_type": null,
+    "description": "a.out object / executable",
+    "extensions": [
+      "out"
     ],
     "is_text": false
   },
@@ -150,7 +184,7 @@
   },
   {
     "label": "appledouble",
-    "group": "unknown",
+    "group": "application",
     "mime_type": "multipart/appledouble",
     "description": "AppleDouble",
     "extensions": [],
@@ -168,7 +202,7 @@
   },
   {
     "label": "applesingle",
-    "group": "unknown",
+    "group": "application",
     "mime_type": "application/applefile",
     "description": "AppleSingle",
     "extensions": [],
@@ -179,67 +213,90 @@
     "group": "archive",
     "mime_type": "application/x-archive",
     "description": "AR Archive",
-    "extensions": [],
+    "extensions": [
+      "a",
+      "ar"
+    ],
     "is_text": false
   },
   {
     "label": "arc",
     "group": "archive",
     "mime_type": "application/x-arc",
-    "description": "Arc",
+    "description": "ARC archive",
     "extensions": [
       "arc"
     ],
     "is_text": false
   },
   {
+    "label": "arcgrid",
+    "group": "application",
+    "mime_type": null,
+    "description": "ESRI ASCII Grid",
+    "extensions": [
+      "asc",
+      "grd"
+    ],
+    "is_text": true
+  },
+  {
     "label": "arj",
     "group": "archive",
     "mime_type": "application/arj",
-    "description": "Arj",
-    "extensions": [],
+    "description": "ARJ archive",
+    "extensions": [
+      "arj"
+    ],
     "is_text": false
   },
   {
     "label": "arrow",
-    "group": null,
-    "mime_type": "vnd.apache.arrow.file",
-    "description": null,
-    "extensions": [],
+    "group": "application",
+    "mime_type": "application/vnd.apache.arrow.file",
+    "description": "Apache Arrow",
+    "extensions": [
+      "arrow",
+      "feather"
+    ],
     "is_text": false
   },
   {
     "label": "asc",
     "group": "text",
     "mime_type": "application/pgp-signature",
-    "description": "PGP",
+    "description": "PGP ASCII armor",
     "extensions": [
       "asc"
     ],
     "is_text": true
   },
   {
-    "label": "asd",
-    "group": null,
-    "mime_type": null,
-    "description": null,
-    "extensions": [],
-    "is_text": false
+    "label": "asciidoc",
+    "group": "document",
+    "mime_type": "text/asciidoc",
+    "description": "AsciiDoc document",
+    "extensions": [
+      "adoc",
+      "asciidoc",
+      "asc"
+    ],
+    "is_text": true
   },
   {
-    "label": "au",
-    "group": "audio",
-    "mime_type": "audio/basic",
-    "description": "NeXT/Sun AU",
+    "label": "asd",
+    "group": "archive",
+    "mime_type": null,
+    "description": "ASD archive",
     "extensions": [
-      "au"
+      "asd"
     ],
     "is_text": false
   },
   {
     "label": "asf",
     "group": "application",
-    "mime_type": "video/x-ms-wma",
+    "mime_type": "video/x-ms-asf",
     "description": "Microsoft Advanced Systems Format",
     "extensions": [
       "asf"
@@ -270,11 +327,23 @@
     "is_text": true
   },
   {
+    "label": "au",
+    "group": "audio",
+    "mime_type": "audio/basic",
+    "description": "NeXT/Sun AU",
+    "extensions": [
+      "au"
+    ],
+    "is_text": false
+  },
+  {
     "label": "autohotkey",
     "group": "code",
     "mime_type": "text/plain",
     "description": "AutoHotKey script",
-    "extensions": [],
+    "extensions": [
+      "ahk"
+    ],
     "is_text": true
   },
   {
@@ -299,7 +368,7 @@
   },
   {
     "label": "avif",
-    "group": "video",
+    "group": "image",
     "mime_type": "image/avif",
     "description": "AV1 Image File Format",
     "extensions": [
@@ -310,7 +379,7 @@
   },
   {
     "label": "avro",
-    "group": null,
+    "group": "application",
     "mime_type": "application/x-avro-binary",
     "description": "Apache Avro binary",
     "extensions": [
@@ -335,6 +404,16 @@
     "description": "Directshow filter",
     "extensions": [
       "ax"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "bam",
+    "group": "application",
+    "mime_type": null,
+    "description": "BAM alignment",
+    "extensions": [
+      "bam"
     ],
     "is_text": false
   },
@@ -369,6 +448,26 @@
     "is_text": false
   },
   {
+    "label": "beam",
+    "group": "executable",
+    "mime_type": null,
+    "description": "Erlang BEAM",
+    "extensions": [
+      "beam"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "berkeleydb",
+    "group": "application",
+    "mime_type": null,
+    "description": "Berkeley DB",
+    "extensions": [
+      "db"
+    ],
+    "is_text": false
+  },
+  {
     "label": "bib",
     "group": "text",
     "mime_type": "text/x-bibtex",
@@ -377,6 +476,16 @@
       "bib"
     ],
     "is_text": true
+  },
+  {
+    "label": "blend",
+    "group": "image",
+    "mime_type": null,
+    "description": "Blender scene",
+    "extensions": [
+      "blend"
+    ],
+    "is_text": false
   },
   {
     "label": "bmp",
@@ -400,13 +509,14 @@
   },
   {
     "label": "bpl",
-    "group": "unknown",
+    "group": "code",
     "mime_type": null,
-    "description": null,
+    "description": "BCPL source",
     "extensions": [
-      "bpl"
+      "bpl",
+      "bcpl"
     ],
-    "is_text": false
+    "is_text": true
   },
   {
     "label": "brainfuck",
@@ -427,6 +537,16 @@
     "extensions": [
       "brf",
       "bfm"
+    ],
+    "is_text": true
+  },
+  {
+    "label": "bson",
+    "group": "application",
+    "mime_type": "application/bson",
+    "description": "BSON",
+    "extensions": [
+      "bson"
     ],
     "is_text": false
   },
@@ -481,6 +601,27 @@
     "is_text": false
   },
   {
+    "label": "caffe",
+    "group": "application",
+    "mime_type": null,
+    "description": "Caffe model",
+    "extensions": [
+      "caffemodel",
+      "prototxt"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "castledb",
+    "group": "application",
+    "mime_type": null,
+    "description": "CastleDB",
+    "extensions": [
+      "cdb"
+    ],
+    "is_text": true
+  },
+  {
     "label": "cat",
     "group": "application",
     "mime_type": "application/octet-stream",
@@ -491,11 +632,33 @@
     "is_text": false
   },
   {
-    "label": "cdf",
-    "group": "archive",
+    "label": "catboost",
+    "group": "application",
     "mime_type": null,
-    "description": null,
-    "extensions": [],
+    "description": "CatBoost model",
+    "extensions": [
+      "cbm"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "cbor",
+    "group": "application",
+    "mime_type": "application/cbor",
+    "description": "CBOR",
+    "extensions": [
+      "cbor"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "cdf",
+    "group": "application",
+    "mime_type": null,
+    "description": "Common Data Format",
+    "extensions": [
+      "cdf"
+    ],
     "is_text": false
   },
   {
@@ -505,6 +668,16 @@
     "description": "MS Windows HtmlHelp Data",
     "extensions": [
       "chm"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "cinema4d",
+    "group": "image",
+    "mime_type": null,
+    "description": "Cinema 4D scene",
+    "extensions": [
+      "c4d"
     ],
     "is_text": false
   },
@@ -568,11 +741,41 @@
     "is_text": true
   },
   {
+    "label": "collada",
+    "group": "image",
+    "mime_type": "model/vnd.collada+xml",
+    "description": "COLLADA digital asset",
+    "extensions": [
+      "dae"
+    ],
+    "is_text": true
+  },
+  {
     "label": "com",
     "group": "executable",
     "mime_type": "application/x-dosexec",
     "description": null,
     "extensions": [],
+    "is_text": false
+  },
+  {
+    "label": "coreml",
+    "group": "application",
+    "mime_type": null,
+    "description": "Core ML model",
+    "extensions": [
+      "mlmodel"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "couchdb",
+    "group": "application",
+    "mime_type": null,
+    "description": "CouchDB database",
+    "extensions": [
+      "couch"
+    ],
     "is_text": false
   },
   {
@@ -601,8 +804,18 @@
     "is_text": true
   },
   {
+    "label": "cram",
+    "group": "application",
+    "mime_type": null,
+    "description": "CRAM alignment",
+    "extensions": [
+      "cram"
+    ],
+    "is_text": false
+  },
+  {
     "label": "crt",
-    "group": "text",
+    "group": "application",
     "mime_type": "application/x-x509-ca-cert",
     "description": "Certificates (binary format)",
     "extensions": [
@@ -672,6 +885,16 @@
     "is_text": false
   },
   {
+    "label": "cubin",
+    "group": "executable",
+    "mime_type": null,
+    "description": "NVIDIA CUDA binary",
+    "extensions": [
+      "cubin"
+    ],
+    "is_text": false
+  },
+  {
     "label": "dart",
     "group": "code",
     "mime_type": "text/plain",
@@ -682,12 +905,47 @@
     "is_text": true
   },
   {
+    "label": "db2",
+    "group": "application",
+    "mime_type": null,
+    "description": "IBM DB2 database / backup",
+    "extensions": [
+      "db2"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "dbase",
+    "group": "application",
+    "mime_type": null,
+    "description": "dBASE / FoxPro table",
+    "extensions": [
+      "dbf"
+    ],
+    "is_text": false
+  },
+  {
     "label": "deb",
     "group": "archive",
     "mime_type": "application/vnd.debian.binary-package",
     "description": "Debian binary package",
     "extensions": [
       "deb"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "degas",
+    "group": "image",
+    "mime_type": null,
+    "description": "Atari ST DEGAS image",
+    "extensions": [
+      "pi1",
+      "pi2",
+      "pi3",
+      "pc1",
+      "pc2",
+      "pc3"
     ],
     "is_text": false
   },
@@ -705,8 +963,11 @@
     "label": "dey",
     "group": "executable",
     "mime_type": "application/x-android-dey",
-    "description": "Dalvik dex file",
-    "extensions": [],
+    "description": "Optimized Dalvik dex file",
+    "extensions": [
+      "dey",
+      "odex"
+    ],
     "is_text": false
   },
   {
@@ -743,8 +1004,10 @@
     "group": "code",
     "mime_type": "text/x-django",
     "description": "Django source",
-    "extensions": [],
-    "is_text": false
+    "extensions": [
+      "djhtml"
+    ],
+    "is_text": true
   },
   {
     "label": "dll",
@@ -767,16 +1030,6 @@
     "is_text": true
   },
   {
-    "label": "dmigd",
-    "group": "text",
-    "mime_type": "text/plain",
-    "description": "Dominion Mods",
-    "extensions": [
-      "dm"
-    ],
-    "is_text": true
-  },
-  {
     "label": "dmg",
     "group": "archive",
     "mime_type": "application/x-apple-diskimage",
@@ -785,6 +1038,16 @@
       "dmg"
     ],
     "is_text": false
+  },
+  {
+    "label": "dmigd",
+    "group": "text",
+    "mime_type": "text/plain",
+    "description": "Dominion Mods",
+    "extensions": [
+      "dm"
+    ],
+    "is_text": true
   },
   {
     "label": "dmscript",
@@ -827,7 +1090,7 @@
   },
   {
     "label": "dosmbr",
-    "group": null,
+    "group": "executable",
     "mime_type": "application/octet-stream",
     "description": "Master boot record",
     "extensions": [],
@@ -845,10 +1108,20 @@
   },
   {
     "label": "dsstore",
-    "group": "unknown",
+    "group": "application",
     "mime_type": "application/octet-stream",
     "description": "Application Desktop Services Store",
     "extensions": [],
+    "is_text": false
+  },
+  {
+    "label": "duckdb",
+    "group": "application",
+    "mime_type": null,
+    "description": "DuckDB database",
+    "extensions": [
+      "duckdb"
+    ],
     "is_text": false
   },
   {
@@ -865,7 +1138,7 @@
     "label": "dxf",
     "group": "image",
     "mime_type": "image/vnd.dxf",
-    "description": "Audocad Drawing Exchange Format",
+    "description": "Autocad Drawing Exchange Format",
     "extensions": [
       "dxf"
     ],
@@ -875,7 +1148,7 @@
     "label": "dylib",
     "group": "executable",
     "mime_type": "application/x-mach-o",
-    "description": "Mach-O executable",
+    "description": "Mach-O Dynamic Library",
     "extensions": [
       "dylib"
     ],
@@ -883,7 +1156,7 @@
   },
   {
     "label": "ebml",
-    "group": "unknown",
+    "group": "application",
     "mime_type": "application/octet-stream",
     "description": "Extensible Binary Meta Language",
     "extensions": [],
@@ -905,14 +1178,15 @@
     "mime_type": "text/plain",
     "description": "Elixir script",
     "extensions": [
+      "ex",
       "exs"
     ],
     "is_text": true
   },
   {
     "label": "emf",
-    "group": "application",
-    "mime_type": "application/octet-stream",
+    "group": "image",
+    "mime_type": "image/emf",
     "description": "Windows Enhanced Metafile image data",
     "extensions": [
       "emf"
@@ -958,6 +1232,16 @@
     "is_text": true
   },
   {
+    "label": "erdas",
+    "group": "image",
+    "mime_type": null,
+    "description": "ERDAS Imagine",
+    "extensions": [
+      "img"
+    ],
+    "is_text": false
+  },
+  {
     "label": "erlang",
     "group": "code",
     "mime_type": "text/x-erlang",
@@ -970,9 +1254,9 @@
   },
   {
     "label": "ese",
-    "group": null,
+    "group": "application",
     "mime_type": "application/x-ms-ese",
-    "description": "ESE Db",
+    "description": "Microsoft ESE database",
     "extensions": [
       "dat"
     ],
@@ -997,12 +1281,88 @@
     "is_text": false
   },
   {
+    "label": "fasta",
+    "group": "application",
+    "mime_type": null,
+    "description": "FASTA sequence data",
+    "extensions": [
+      "fa",
+      "fasta"
+    ],
+    "is_text": true
+  },
+  {
+    "label": "fastq",
+    "group": "application",
+    "mime_type": null,
+    "description": "FASTQ sequence data",
+    "extensions": [
+      "fastq",
+      "fq"
+    ],
+    "is_text": true
+  },
+  {
+    "label": "fbx",
+    "group": "image",
+    "mime_type": null,
+    "description": "Autodesk FBX",
+    "extensions": [
+      "fbx"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "filemaker",
+    "group": "application",
+    "mime_type": null,
+    "description": "FileMaker database",
+    "extensions": [
+      "fmp12",
+      "fp7"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "firebird",
+    "group": "application",
+    "mime_type": null,
+    "description": "Firebird / InterBase database",
+    "extensions": [
+      "fdb",
+      "gdb"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "fits",
+    "group": "application",
+    "mime_type": "application/fits",
+    "description": "FITS astronomy data",
+    "extensions": [
+      "fit",
+      "fits",
+      "fts"
+    ],
+    "is_text": false
+  },
+  {
     "label": "flac",
     "group": "audio",
     "mime_type": "audio/flac",
     "description": "FLAC audio bitstream data",
     "extensions": [
       "flac"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "flatgeobuf",
+    "group": "application",
+    "mime_type": null,
+    "description": "FlatGeobuf",
+    "extensions": [
+      "fgb"
     ],
     "is_text": false
   },
@@ -1026,7 +1386,7 @@
   },
   {
     "label": "fortran",
-    "group": "document",
+    "group": "code",
     "mime_type": "text/x-fortran",
     "description": "Fortran",
     "extensions": [
@@ -1066,6 +1426,46 @@
     "is_text": true
   },
   {
+    "label": "geojson",
+    "group": "application",
+    "mime_type": "application/geo+json",
+    "description": "GeoJSON",
+    "extensions": [
+      "geojson"
+    ],
+    "is_text": true
+  },
+  {
+    "label": "geopackage",
+    "group": "application",
+    "mime_type": "application/geopackage+sqlite3",
+    "description": "OGC GeoPackage",
+    "extensions": [
+      "gpkg"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "ggml",
+    "group": "application",
+    "mime_type": null,
+    "description": "Legacy GGML model",
+    "extensions": [
+      "ggml"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "gguf",
+    "group": "application",
+    "mime_type": null,
+    "description": "GGUF",
+    "extensions": [
+      "gguf"
+    ],
+    "is_text": false
+  },
+  {
     "label": "gif",
     "group": "image",
     "mime_type": "image/gif",
@@ -1102,6 +1502,27 @@
     "is_text": true
   },
   {
+    "label": "gltf",
+    "group": "image",
+    "mime_type": null,
+    "description": "glTF",
+    "extensions": [
+      "glb",
+      "gltf"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "gml",
+    "group": "application",
+    "mime_type": "application/gml+xml",
+    "description": "Geography Markup Language",
+    "extensions": [
+      "gml"
+    ],
+    "is_text": true
+  },
+  {
     "label": "go",
     "group": "code",
     "mime_type": "text/x-golang",
@@ -1113,13 +1534,13 @@
   },
   {
     "label": "gpx",
-    "group": null,
-    "mime_type": null,
-    "description": "XML document",
+    "group": "application",
+    "mime_type": "application/gpx+xml",
+    "description": "GPS Exchange Format",
     "extensions": [
       "gpx"
     ],
-    "is_text": false
+    "is_text": true
   },
   {
     "label": "gradle",
@@ -1130,6 +1551,19 @@
       "gradle"
     ],
     "is_text": true
+  },
+  {
+    "label": "grib",
+    "group": "application",
+    "mime_type": null,
+    "description": "GRIB meteorological data",
+    "extensions": [
+      "grb",
+      "grb2",
+      "grib",
+      "grib2"
+    ],
+    "is_text": false
   },
   {
     "label": "groovy",
@@ -1165,8 +1599,19 @@
     "is_text": true
   },
   {
+    "label": "h2",
+    "group": "application",
+    "mime_type": null,
+    "description": "H2 database",
+    "extensions": [
+      "h2.db",
+      "mv.db"
+    ],
+    "is_text": false
+  },
+  {
     "label": "h5",
-    "group": "archive",
+    "group": "application",
     "mime_type": "application/x-hdf5",
     "description": "Hierarchical Data Format v5",
     "extensions": [
@@ -1208,6 +1653,17 @@
     "is_text": true
   },
   {
+    "label": "hdf4",
+    "group": "application",
+    "mime_type": null,
+    "description": "HDF4",
+    "extensions": [
+      "h4",
+      "hdf"
+    ],
+    "is_text": false
+  },
+  {
     "label": "heif",
     "group": "image",
     "mime_type": "image/heic",
@@ -1222,9 +1678,9 @@
   },
   {
     "label": "hfs",
-    "group": null,
+    "group": "archive",
     "mime_type": "application/x-hfs",
-    "description": null,
+    "description": "Apple HFS filesystem image",
     "extensions": [
       "hfs"
     ],
@@ -1254,6 +1710,17 @@
     "is_text": true
   },
   {
+    "label": "hsql",
+    "group": "application",
+    "mime_type": null,
+    "description": "HSQLDB database",
+    "extensions": [
+      "data",
+      "script"
+    ],
+    "is_text": false
+  },
+  {
     "label": "hta",
     "group": "code",
     "mime_type": "application/hta",
@@ -1261,7 +1728,7 @@
     "extensions": [
       "hta"
     ],
-    "is_text": false
+    "is_text": true
   },
   {
     "label": "htaccess",
@@ -1286,10 +1753,12 @@
   },
   {
     "label": "hve",
-    "group": "unknown",
+    "group": "application",
     "mime_type": null,
-    "description": null,
-    "extensions": [],
+    "description": "Windows Registry hive",
+    "extensions": [
+      "hve"
+    ],
     "is_text": false
   },
   {
@@ -1304,7 +1773,7 @@
   },
   {
     "label": "icc",
-    "group": null,
+    "group": "application",
     "mime_type": "application/vnd.iccprofile",
     "description": "ICC profile",
     "extensions": [
@@ -1343,6 +1812,17 @@
     "is_text": true
   },
   {
+    "label": "iges",
+    "group": "image",
+    "mime_type": "model/iges",
+    "description": "IGES CAD exchange",
+    "extensions": [
+      "iges",
+      "igs"
+    ],
+    "is_text": true
+  },
+  {
     "label": "ignorefile",
     "group": "code",
     "mime_type": "text/plain",
@@ -1351,10 +1831,22 @@
     "is_text": true
   },
   {
+    "label": "ilbm",
+    "group": "image",
+    "mime_type": "image/x-ilbm",
+    "description": "Amiga IFF ILBM image",
+    "extensions": [
+      "iff",
+      "ilbm",
+      "lbm"
+    ],
+    "is_text": false
+  },
+  {
     "label": "img",
-    "group": null,
+    "group": "archive",
     "mime_type": null,
-    "description": null,
+    "description": "FAT disk image",
     "extensions": [
       "img"
     ],
@@ -1371,6 +1863,17 @@
     "is_text": true
   },
   {
+    "label": "intelhex",
+    "group": "executable",
+    "mime_type": null,
+    "description": "Intel HEX",
+    "extensions": [
+      "hex",
+      "ihex"
+    ],
+    "is_text": true
+  },
+  {
     "label": "internetshortcut",
     "group": "application",
     "mime_type": "application/x-mswinurl",
@@ -1382,10 +1885,12 @@
   },
   {
     "label": "iosapp",
-    "group": null,
+    "group": "executable",
     "mime_type": null,
-    "description": null,
-    "extensions": [],
+    "description": "iOS app package",
+    "extensions": [
+      "ipa"
+    ],
     "is_text": false
   },
   {
@@ -1484,10 +1989,20 @@
     "is_text": true
   },
   {
+    "label": "joblib",
+    "group": "application",
+    "mime_type": null,
+    "description": "Joblib persistence",
+    "extensions": [
+      "joblib"
+    ],
+    "is_text": false
+  },
+  {
     "label": "jp2",
     "group": "image",
     "mime_type": "image/jpeg2000",
-    "description": "jpeg2000",
+    "description": "JPEG 2000 image",
     "extensions": [
       "jp2"
     ],
@@ -1566,12 +2081,52 @@
     "is_text": false
   },
   {
+    "label": "keras",
+    "group": "application",
+    "mime_type": null,
+    "description": "Keras model archive",
+    "extensions": [
+      "keras"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "kml",
+    "group": "application",
+    "mime_type": "application/vnd.google-earth.kml+xml",
+    "description": "Keyhole Markup Language",
+    "extensions": [
+      "kml"
+    ],
+    "is_text": true
+  },
+  {
+    "label": "kmz",
+    "group": "application",
+    "mime_type": "application/vnd.google-earth.kmz",
+    "description": "Keyhole Markup Language archive",
+    "extensions": [
+      "kmz"
+    ],
+    "is_text": false
+  },
+  {
     "label": "ko",
     "group": "executable",
     "mime_type": "application/x-executable-elf",
     "description": "ELF executable, kernel object",
     "extensions": [
       "ko"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "koala",
+    "group": "image",
+    "mime_type": null,
+    "description": "Commodore 64 Koala Painter image",
+    "extensions": [
+      "koa"
     ],
     "is_text": false
   },
@@ -1595,6 +2150,16 @@
       "ks"
     ],
     "is_text": true
+  },
+  {
+    "label": "las",
+    "group": "application",
+    "mime_type": null,
+    "description": "LAS point cloud",
+    "extensions": [
+      "las"
+    ],
+    "is_text": false
   },
   {
     "label": "latex",
@@ -1626,6 +2191,17 @@
     "is_text": false
   },
   {
+    "label": "leveldb",
+    "group": "application",
+    "mime_type": null,
+    "description": "LevelDB",
+    "extensions": [
+      "ldb",
+      "log"
+    ],
+    "is_text": false
+  },
+  {
     "label": "lha",
     "group": "archive",
     "mime_type": "application/x-lha",
@@ -1643,6 +2219,27 @@
     "description": "License file",
     "extensions": [],
     "is_text": true
+  },
+  {
+    "label": "lightgbm",
+    "group": "application",
+    "mime_type": null,
+    "description": "LightGBM model",
+    "extensions": [
+      "txt"
+    ],
+    "is_text": true
+  },
+  {
+    "label": "lightwave",
+    "group": "image",
+    "mime_type": null,
+    "description": "LightWave object / scene",
+    "extensions": [
+      "lwo",
+      "lws"
+    ],
+    "is_text": false
   },
   {
     "label": "lisp",
@@ -1668,6 +2265,36 @@
     "is_text": false
   },
   {
+    "label": "llvm_bitcode",
+    "group": "executable",
+    "mime_type": null,
+    "description": "LLVM bitcode",
+    "extensions": [
+      "bc"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "llvm_ir",
+    "group": "code",
+    "mime_type": null,
+    "description": "LLVM textual IR",
+    "extensions": [
+      "ll"
+    ],
+    "is_text": true
+  },
+  {
+    "label": "lmdb",
+    "group": "application",
+    "mime_type": null,
+    "description": "LMDB",
+    "extensions": [
+      "mdb"
+    ],
+    "is_text": false
+  },
+  {
     "label": "lnk",
     "group": "application",
     "mime_type": "application/x-ms-shortcut",
@@ -1689,7 +2316,7 @@
   },
   {
     "label": "lrz",
-    "group": null,
+    "group": "archive",
     "mime_type": "application/x-lrzip",
     "description": "LRZip",
     "extensions": [
@@ -1706,6 +2333,16 @@
       "lua"
     ],
     "is_text": true
+  },
+  {
+    "label": "luabytecode",
+    "group": "executable",
+    "mime_type": null,
+    "description": "Lua bytecode",
+    "extensions": [
+      "luac"
+    ],
+    "is_text": false
   },
   {
     "label": "lz",
@@ -1729,10 +2366,12 @@
   },
   {
     "label": "lzx",
-    "group": null,
+    "group": "archive",
     "mime_type": null,
-    "description": null,
-    "extensions": [],
+    "description": "LZX archive",
+    "extensions": [
+      "lzx"
+    ],
     "is_text": false
   },
   {
@@ -1766,9 +2405,9 @@
   },
   {
     "label": "maff",
-    "group": null,
+    "group": "archive",
     "mime_type": "application/x-maff",
-    "description": null,
+    "description": "Mozilla Archive Format",
     "extensions": [
       "maff"
     ],
@@ -1783,6 +2422,19 @@
     "is_text": true
   },
   {
+    "label": "mapinfo",
+    "group": "application",
+    "mime_type": null,
+    "description": "MapInfo dataset",
+    "extensions": [
+      "map",
+      "mid",
+      "mif",
+      "tab"
+    ],
+    "is_text": true
+  },
+  {
     "label": "markdown",
     "group": "text",
     "mime_type": "text/markdown",
@@ -1794,6 +2446,16 @@
     "is_text": true
   },
   {
+    "label": "mat",
+    "group": "application",
+    "mime_type": null,
+    "description": "MATLAB MAT data",
+    "extensions": [
+      "mat"
+    ],
+    "is_text": false
+  },
+  {
     "label": "matlab",
     "group": "code",
     "mime_type": "text/x-matlab",
@@ -1803,6 +2465,37 @@
       "matlab"
     ],
     "is_text": true
+  },
+  {
+    "label": "max",
+    "group": "image",
+    "mime_type": null,
+    "description": "3ds Max scene",
+    "extensions": [
+      "max"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "maya",
+    "group": "image",
+    "mime_type": null,
+    "description": "Maya scene",
+    "extensions": [
+      "ma",
+      "mb"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "mbtiles",
+    "group": "application",
+    "mime_type": null,
+    "description": "MBTiles tile set",
+    "extensions": [
+      "mbtiles"
+    ],
+    "is_text": false
   },
   {
     "label": "mht",
@@ -1825,6 +2518,17 @@
     "is_text": false
   },
   {
+    "label": "minidump",
+    "group": "application",
+    "mime_type": null,
+    "description": "Windows minidump",
+    "extensions": [
+      "dmp",
+      "mdmp"
+    ],
+    "is_text": false
+  },
+  {
     "label": "mkv",
     "group": "video",
     "mime_type": "video/x-matroska",
@@ -1835,9 +2539,19 @@
     "is_text": false
   },
   {
-    "label": "mp2",
-    "group": null,
+    "label": "mongodb_bson",
+    "group": "application",
     "mime_type": null,
+    "description": "MongoDB BSON dump",
+    "extensions": [
+      "bson"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "mp2",
+    "group": "audio",
+    "mime_type": "audio/mpeg",
     "description": "MP2 stream",
     "extensions": [
       "mp2"
@@ -1886,6 +2600,17 @@
     "is_text": false
   },
   {
+    "label": "msgpack",
+    "group": "application",
+    "mime_type": "application/vnd.msgpack",
+    "description": "MessagePack",
+    "extensions": [
+      "mpk",
+      "msgpack"
+    ],
+    "is_text": false
+  },
+  {
     "label": "msi",
     "group": "archive",
     "mime_type": "application/x-msi",
@@ -1906,14 +2631,37 @@
     "is_text": false
   },
   {
-    "label": "mst",
-    "group": null,
+    "label": "mssql",
+    "group": "application",
     "mime_type": null,
-    "description": null,
+    "description": "SQL Server database / backup",
+    "extensions": [
+      "bak",
+      "ldf",
+      "mdf",
+      "ndf"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "mst",
+    "group": "archive",
+    "mime_type": null,
+    "description": "Microsoft Installer transform",
     "extensions": [
       "mst"
     ],
     "is_text": false
+  },
+  {
+    "label": "mtl",
+    "group": "image",
+    "mime_type": "model/mtl",
+    "description": "Wavefront material library",
+    "extensions": [
+      "mtl"
+    ],
+    "is_text": true
   },
   {
     "label": "mui",
@@ -1946,6 +2694,59 @@
     "is_text": false
   },
   {
+    "label": "mxnet",
+    "group": "application",
+    "mime_type": null,
+    "description": "MXNet parameters",
+    "extensions": [
+      "params"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "mysql_storage",
+    "group": "application",
+    "mime_type": null,
+    "description": "MySQL / MariaDB storage",
+    "extensions": [
+      "ibd",
+      "myd",
+      "myi"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "ncnn",
+    "group": "application",
+    "mime_type": null,
+    "description": "NCNN model",
+    "extensions": [
+      "param"
+    ],
+    "is_text": true
+  },
+  {
+    "label": "netcdf",
+    "group": "application",
+    "mime_type": "application/x-netcdf",
+    "description": "NetCDF",
+    "extensions": [
+      "cdf",
+      "nc"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "nifti",
+    "group": "application",
+    "mime_type": null,
+    "description": "NIfTI neuroimaging data",
+    "extensions": [
+      "nii"
+    ],
+    "is_text": false
+  },
+  {
     "label": "nim",
     "group": null,
     "mime_type": null,
@@ -1955,7 +2756,7 @@
   },
   {
     "label": "npy",
-    "group": "archive",
+    "group": "application",
     "mime_type": "application/octet-stream",
     "description": "Numpy Array",
     "extensions": [
@@ -1974,6 +2775,17 @@
     "is_text": false
   },
   {
+    "label": "nrrd",
+    "group": "application",
+    "mime_type": null,
+    "description": "Nearly Raw Raster Data",
+    "extensions": [
+      "nhdr",
+      "nrrd"
+    ],
+    "is_text": false
+  },
+  {
     "label": "null",
     "group": null,
     "mime_type": null,
@@ -1985,13 +2797,23 @@
   },
   {
     "label": "nupkg",
-    "group": null,
+    "group": "archive",
     "mime_type": "application/octet-stream",
     "description": "NuGet Package",
     "extensions": [
       "nupkg"
     ],
     "is_text": false
+  },
+  {
+    "label": "obj",
+    "group": "image",
+    "mime_type": "model/obj",
+    "description": "Wavefront OBJ",
+    "extensions": [
+      "obj"
+    ],
+    "is_text": true
   },
   {
     "label": "object",
@@ -2017,7 +2839,7 @@
   {
     "label": "ocaml",
     "group": "code",
-    "mime_type": "text-ocaml",
+    "mime_type": "text/ocaml",
     "description": "OCaml",
     "extensions": [
       "ml",
@@ -2038,8 +2860,8 @@
   {
     "label": "odex",
     "group": "executable",
-    "mime_type": "application/x-executable-elf",
-    "description": "ODEX ELF executable",
+    "mime_type": "application/x-android-dey",
+    "description": "Optimized Dalvik dex file",
     "extensions": [
       "odex"
     ],
@@ -2104,10 +2926,20 @@
     "is_text": false
   },
   {
+    "label": "omf",
+    "group": "executable",
+    "mime_type": null,
+    "description": "OMF object",
+    "extensions": [
+      "obj"
+    ],
+    "is_text": false
+  },
+  {
     "label": "one",
     "group": "document",
     "mime_type": "application/msonenote",
-    "description": "One Note",
+    "description": "OneNote",
     "extensions": [
       "one"
     ],
@@ -2115,7 +2947,7 @@
   },
   {
     "label": "onnx",
-    "group": "archive",
+    "group": "application",
     "mime_type": "application/octet-stream",
     "description": "Open Neural Network Exchange",
     "extensions": [
@@ -2129,6 +2961,58 @@
     "mime_type": null,
     "description": null,
     "extensions": [],
+    "is_text": false
+  },
+  {
+    "label": "openscad",
+    "group": "code",
+    "mime_type": null,
+    "description": "OpenSCAD source",
+    "extensions": [
+      "scad"
+    ],
+    "is_text": true
+  },
+  {
+    "label": "openvino_ir",
+    "group": "application",
+    "mime_type": null,
+    "description": "OpenVINO IR",
+    "extensions": [
+      "xml"
+    ],
+    "is_text": true
+  },
+  {
+    "label": "oracle_db",
+    "group": "application",
+    "mime_type": null,
+    "description": "Oracle database / export",
+    "extensions": [
+      "dbf",
+      "dmp"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "orc",
+    "group": "application",
+    "mime_type": null,
+    "description": "Apache ORC",
+    "extensions": [
+      "orc"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "osm",
+    "group": "application",
+    "mime_type": null,
+    "description": "OpenStreetMap data",
+    "extensions": [
+      "osm",
+      "pbf"
+    ],
     "is_text": false
   },
   {
@@ -2146,20 +3030,48 @@
     "group": "application",
     "mime_type": "application/vnd.ms-outlook",
     "description": "MS Outlook Message",
-    "extensions": [],
+    "extensions": [
+      "msg",
+      "pst",
+      "ost"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "paddle",
+    "group": "application",
+    "mime_type": null,
+    "description": "PaddlePaddle parameters",
+    "extensions": [
+      "pdiparams",
+      "pdmodel",
+      "pdparams"
+    ],
     "is_text": false
   },
   {
     "label": "palmos",
-    "group": null,
+    "group": "executable",
     "mime_type": null,
-    "description": null,
-    "extensions": [],
+    "description": "Palm OS application",
+    "extensions": [
+      "prc"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "paradox",
+    "group": "application",
+    "mime_type": null,
+    "description": "Paradox database",
+    "extensions": [
+      "db"
+    ],
     "is_text": false
   },
   {
     "label": "parquet",
-    "group": "unknown",
+    "group": "application",
     "mime_type": "application/vnd.apache.parquet",
     "description": "Apache Parquet",
     "extensions": [
@@ -2181,10 +3093,15 @@
   },
   {
     "label": "pbm",
-    "group": null,
-    "mime_type": null,
-    "description": null,
-    "extensions": [],
+    "group": "image",
+    "mime_type": "image/x-portable-anymap",
+    "description": "Netpbm image",
+    "extensions": [
+      "pbm",
+      "pgm",
+      "ppm",
+      "pnm"
+    ],
     "is_text": false
   },
   {
@@ -2193,8 +3110,27 @@
     "mime_type": "application/vnd.tcpdump.pcap",
     "description": "pcap capture file",
     "extensions": [
-      "pcap",
+      "pcap"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "pcapng",
+    "group": "application",
+    "mime_type": null,
+    "description": "Packet capture PCAPNG",
+    "extensions": [
       "pcapng"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "pcd",
+    "group": "image",
+    "mime_type": null,
+    "description": "Point Cloud Data",
+    "extensions": [
+      "pcd"
     ],
     "is_text": false
   },
@@ -2235,9 +3171,7 @@
     "mime_type": "application/x-pem-file",
     "description": "PEM certificate",
     "extensions": [
-      "pem",
-      "pub",
-      "gpg"
+      "pem"
     ],
     "is_text": true
   },
@@ -2253,9 +3187,9 @@
   },
   {
     "label": "pgp",
-    "group": null,
+    "group": "application",
     "mime_type": "application/pgp-keys",
-    "description": "PGP",
+    "description": "OpenPGP data",
     "extensions": [
       "gpg",
       "pgp"
@@ -2284,6 +3218,26 @@
     "is_text": false
   },
   {
+    "label": "ply",
+    "group": "image",
+    "mime_type": null,
+    "description": "Polygon File Format",
+    "extensions": [
+      "ply"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "pmtiles",
+    "group": "application",
+    "mime_type": null,
+    "description": "PMTiles",
+    "extensions": [
+      "pmtiles"
+    ],
+    "is_text": false
+  },
+  {
     "label": "png",
     "group": "image",
     "mime_type": "image/png",
@@ -2302,6 +3256,17 @@
       "po"
     ],
     "is_text": true
+  },
+  {
+    "label": "postgres_dump",
+    "group": "application",
+    "mime_type": null,
+    "description": "PostgreSQL dump",
+    "extensions": [
+      "backup",
+      "dump"
+    ],
+    "is_text": false
   },
   {
     "label": "postscript",
@@ -2346,9 +3311,9 @@
   },
   {
     "label": "printfox",
-    "group": null,
+    "group": "image",
     "mime_type": null,
-    "description": "c64",
+    "description": "Commodore 64 Printfox bitmap",
     "extensions": [],
     "is_text": false
   },
@@ -2367,7 +3332,7 @@
   {
     "label": "proteindb",
     "group": "application",
-    "mime_type": "application/octet-stream",
+    "mime_type": null,
     "description": "Protein DB",
     "extensions": [
       "pdb"
@@ -2386,7 +3351,7 @@
   },
   {
     "label": "protobuf",
-    "group": "unknown",
+    "group": "application",
     "mime_type": "application/protobuf",
     "description": "Protocol buffers",
     "extensions": [
@@ -2406,21 +3371,20 @@
     "is_text": false
   },
   {
-    "label": "pytorch",
-    "group": "application",
-    "mime_type": "application/octet-stream",
-    "description": "Pytorch storage file",
+    "label": "ptx",
+    "group": "code",
+    "mime_type": null,
+    "description": "NVIDIA PTX",
     "extensions": [
-      "pt",
-      "pth"
+      "ptx"
     ],
-    "is_text": false
+    "is_text": true
   },
   {
     "label": "pub",
-    "group": null,
+    "group": "document",
     "mime_type": "application/x-mspublisher",
-    "description": null,
+    "description": "Microsoft Publisher document",
     "extensions": [
       "pub"
     ],
@@ -2450,11 +3414,43 @@
   },
   {
     "label": "pythonpar",
-    "group": null,
+    "group": "executable",
     "mime_type": null,
-    "description": null,
+    "description": "Self-executing Python archive",
     "extensions": [
-      "par"
+      "par",
+      "pyz"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "pytorch",
+    "group": "application",
+    "mime_type": "application/octet-stream",
+    "description": "Pytorch storage file",
+    "extensions": [
+      "pt",
+      "pth"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "pytorch_export",
+    "group": "application",
+    "mime_type": null,
+    "description": "PyTorch exported program",
+    "extensions": [
+      "pt2"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "qgis",
+    "group": "application",
+    "mime_type": null,
+    "description": "QGIS project archive",
+    "extensions": [
+      "qgz"
     ],
     "is_text": false
   },
@@ -2515,10 +3511,22 @@
   {
     "label": "rar",
     "group": "archive",
-    "mime_type": "application/x-rar",
+    "mime_type": "application/vnd.rar",
     "description": "RAR archive data",
     "extensions": [
       "rar"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "rdata",
+    "group": "application",
+    "mime_type": null,
+    "description": "R serialized data",
+    "extensions": [
+      "rda",
+      "rdata",
+      "rds"
     ],
     "is_text": false
   },
@@ -2534,10 +3542,52 @@
   },
   {
     "label": "rdp",
-    "group": null,
+    "group": "application",
     "mime_type": null,
-    "description": null,
-    "extensions": [],
+    "description": "Remote Desktop configuration",
+    "extensions": [
+      "rdp"
+    ],
+    "is_text": true
+  },
+  {
+    "label": "realm",
+    "group": "application",
+    "mime_type": null,
+    "description": "Realm database",
+    "extensions": [
+      "realm"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "redis_aof",
+    "group": "application",
+    "mime_type": null,
+    "description": "Redis append-only log",
+    "extensions": [
+      "aof"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "redis_rdb",
+    "group": "application",
+    "mime_type": null,
+    "description": "Redis snapshot",
+    "extensions": [
+      "rdb"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "rhinoceros",
+    "group": "image",
+    "mime_type": null,
+    "description": "Rhino 3DM",
+    "extensions": [
+      "3dm"
+    ],
     "is_text": false
   },
   {
@@ -2552,7 +3602,7 @@
     "label": "rlib",
     "group": "archive",
     "mime_type": "application/x-archive",
-    "description": "rust library",
+    "description": "Rust library",
     "extensions": [
       "rlib"
     ],
@@ -2565,6 +3615,16 @@
     "description": "Resource Library",
     "extensions": [
       "rll"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "rocksdb",
+    "group": "application",
+    "mime_type": null,
+    "description": "RocksDB",
+    "extensions": [
+      "sst"
     ],
     "is_text": false
   },
@@ -2620,11 +3680,32 @@
   },
   {
     "label": "rzip",
-    "group": null,
-    "mime_type": null,
+    "group": "archive",
+    "mime_type": "application/x-rzip",
     "description": "Rzip",
     "extensions": [
       "rz"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "safetensors",
+    "group": "application",
+    "mime_type": null,
+    "description": "Safetensors",
+    "extensions": [
+      "safetensors"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "sas",
+    "group": "application",
+    "mime_type": null,
+    "description": "SAS dataset / transport",
+    "extensions": [
+      "sas7bdat",
+      "xpt"
     ],
     "is_text": false
   },
@@ -2642,12 +3723,12 @@
     "label": "scheme",
     "group": "code",
     "mime_type": "text/x-scheme",
-    "description": null,
+    "description": "Scheme source",
     "extensions": [
       "scm",
       "ss"
     ],
-    "is_text": false
+    "is_text": true
   },
   {
     "label": "scr",
@@ -2661,11 +3742,13 @@
   },
   {
     "label": "scriptwsf",
-    "group": null,
-    "mime_type": null,
-    "description": null,
-    "extensions": [],
-    "is_text": false
+    "group": "code",
+    "mime_type": "text/xml",
+    "description": "Windows Script File",
+    "extensions": [
+      "wsf"
+    ],
+    "is_text": true
   },
   {
     "label": "scss",
@@ -2676,6 +3759,17 @@
       "scss"
     ],
     "is_text": true
+  },
+  {
+    "label": "segy",
+    "group": "application",
+    "mime_type": null,
+    "description": "SEG-Y seismic data",
+    "extensions": [
+      "segy",
+      "sgy"
+    ],
+    "is_text": false
   },
   {
     "label": "sevenzip",
@@ -2691,7 +3785,7 @@
     "label": "sgml",
     "group": "text",
     "mime_type": "application/sgml",
-    "description": "sgml",
+    "description": "SGML document",
     "extensions": [
       "sgml"
     ],
@@ -2699,11 +3793,24 @@
   },
   {
     "label": "sh3d",
-    "group": null,
+    "group": "image",
     "mime_type": null,
-    "description": null,
+    "description": "Sweet Home 3D design",
     "extensions": [
       "sh3d"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "shapefile",
+    "group": "application",
+    "mime_type": null,
+    "description": "ESRI Shapefile",
+    "extensions": [
+      "dbf",
+      "prj",
+      "shp",
+      "shx"
     ],
     "is_text": false
   },
@@ -2716,6 +3823,26 @@
       "sh"
     ],
     "is_text": true
+  },
+  {
+    "label": "sketchup",
+    "group": "image",
+    "mime_type": null,
+    "description": "SketchUp model",
+    "extensions": [
+      "skp"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "skops",
+    "group": "application",
+    "mime_type": null,
+    "description": "skops model",
+    "extensions": [
+      "skops"
+    ],
+    "is_text": false
   },
   {
     "label": "smali",
@@ -2758,6 +3885,28 @@
     "is_text": true
   },
   {
+    "label": "spirv",
+    "group": "executable",
+    "mime_type": null,
+    "description": "SPIR-V",
+    "extensions": [
+      "spv"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "spss",
+    "group": "application",
+    "mime_type": null,
+    "description": "SPSS dataset",
+    "extensions": [
+      "por",
+      "sav",
+      "zsav"
+    ],
+    "is_text": false
+  },
+  {
     "label": "sql",
     "group": "code",
     "mime_type": "application/x-sql",
@@ -2770,8 +3919,8 @@
   {
     "label": "sqlite",
     "group": "application",
-    "mime_type": null,
-    "description": "SQLITE database",
+    "mime_type": "application/vnd.sqlite3",
+    "description": "SQLite database",
     "extensions": [
       "sqlite",
       "sqlite3"
@@ -2783,8 +3932,22 @@
     "group": "archive",
     "mime_type": "application/octet-stream",
     "description": "Squash filesystem",
-    "extensions": [],
+    "extensions": [
+      "sqfs",
+      "squashfs"
+    ],
     "is_text": false
+  },
+  {
+    "label": "srecord",
+    "group": "executable",
+    "mime_type": null,
+    "description": "Motorola S-record firmware",
+    "extensions": [
+      "s19",
+      "srec"
+    ],
+    "is_text": true
   },
   {
     "label": "srt",
@@ -2793,6 +3956,27 @@
     "description": "SubRip Text Format",
     "extensions": [
       "srt"
+    ],
+    "is_text": true
+  },
+  {
+    "label": "stata",
+    "group": "application",
+    "mime_type": null,
+    "description": "Stata dataset",
+    "extensions": [
+      "dta"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "step",
+    "group": "image",
+    "mime_type": "model/step",
+    "description": "ISO 10303 STEP CAD model",
+    "extensions": [
+      "step",
+      "stp"
     ],
     "is_text": true
   },
@@ -2828,11 +4012,13 @@
   },
   {
     "label": "svd",
-    "group": null,
-    "mime_type": null,
-    "description": null,
-    "extensions": [],
-    "is_text": false
+    "group": "code",
+    "mime_type": "application/xml",
+    "description": "CMSIS System View Description",
+    "extensions": [
+      "svd"
+    ],
+    "is_text": true
   },
   {
     "label": "svg",
@@ -2848,7 +4034,7 @@
     "label": "swf",
     "group": "executable",
     "mime_type": "application/x-shockwave-flash",
-    "description": "Small Web File",
+    "description": "Small Web Format",
     "extensions": [
       "swf"
     ],
@@ -2904,9 +4090,52 @@
     "label": "tcl",
     "group": "code",
     "mime_type": "application/x-tcl",
-    "description": "Tickle",
+    "description": "Tcl",
     "extensions": [
       "tcl"
+    ],
+    "is_text": true
+  },
+  {
+    "label": "tensorflow_checkpoint",
+    "group": "application",
+    "mime_type": null,
+    "description": "TensorFlow checkpoint",
+    "extensions": [
+      "ckpt",
+      "index"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "tensorflowjs",
+    "group": "application",
+    "mime_type": null,
+    "description": "TensorFlow.js model",
+    "extensions": [
+      "json"
+    ],
+    "is_text": true
+  },
+  {
+    "label": "tensorrt",
+    "group": "application",
+    "mime_type": null,
+    "description": "TensorRT engine",
+    "extensions": [
+      "engine",
+      "plan"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "terraform",
+    "group": "code",
+    "mime_type": null,
+    "description": "Terraform configuration",
+    "extensions": [
+      "tf",
+      "tfvars"
     ],
     "is_text": true
   },
@@ -2921,6 +4150,27 @@
       "pbtxt"
     ],
     "is_text": true
+  },
+  {
+    "label": "tflite",
+    "group": "application",
+    "mime_type": null,
+    "description": "TensorFlow Lite / LiteRT",
+    "extensions": [
+      "tflite"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "tfrecord",
+    "group": "application",
+    "mime_type": null,
+    "description": "TensorFlow TFRecord",
+    "extensions": [
+      "tfrecord",
+      "tfrecords"
+    ],
+    "is_text": false
   },
   {
     "label": "tga",
@@ -2953,9 +4203,9 @@
   },
   {
     "label": "tmdx",
-    "group": null,
+    "group": "document",
     "mime_type": null,
-    "description": null,
+    "description": "SoftMaker TextMaker document",
     "extensions": [
       "tmdx",
       "tmvx"
@@ -2971,6 +4221,16 @@
       "toml"
     ],
     "is_text": true
+  },
+  {
+    "label": "torchscript",
+    "group": "application",
+    "mime_type": null,
+    "description": "TorchScript archive",
+    "extensions": [
+      "pt"
+    ],
+    "is_text": false
   },
   {
     "label": "torrent",
@@ -2993,7 +4253,7 @@
   {
     "label": "tsv",
     "group": "code",
-    "mime_type": "text/tsv",
+    "mime_type": "text/tab-separated-values",
     "description": "TSV document",
     "extensions": [
       "tsv"
@@ -3087,10 +4347,34 @@
   },
   {
     "label": "udf",
-    "group": null,
+    "group": "archive",
     "mime_type": "application/x-udf-image",
     "description": "Universal Disc Format",
-    "extensions": [],
+    "extensions": [
+      "udf",
+      "iso"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "uefi_fv",
+    "group": "executable",
+    "mime_type": null,
+    "description": "UEFI firmware volume",
+    "extensions": [
+      "fd",
+      "fv"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "uf2",
+    "group": "executable",
+    "mime_type": null,
+    "description": "UF2 firmware",
+    "extensions": [
+      "uf2"
+    ],
     "is_text": false
   },
   {
@@ -3103,9 +4387,9 @@
   },
   {
     "label": "unixcompress",
-    "group": null,
+    "group": "archive",
     "mime_type": "application/x-compress",
-    "description": null,
+    "description": "Unix compress archive data",
     "extensions": [
       "z"
     ],
@@ -3117,6 +4401,27 @@
     "mime_type": "application/octet-stream",
     "description": "Unknown binary data",
     "extensions": [],
+    "is_text": false
+  },
+  {
+    "label": "unsupported",
+    "group": "inode",
+    "mime_type": "inode/x-unsupported",
+    "description": "Unsupported file type",
+    "extensions": [],
+    "is_text": false
+  },
+  {
+    "label": "usd",
+    "group": "image",
+    "mime_type": null,
+    "description": "Universal Scene Description",
+    "extensions": [
+      "usd",
+      "usda",
+      "usdc",
+      "usdz"
+    ],
     "is_text": false
   },
   {
@@ -3135,29 +4440,43 @@
     "label": "vbe",
     "group": "code",
     "mime_type": null,
-    "description": "EncryptedVBS",
+    "description": "Encoded VBScript",
     "extensions": [
-      "vbe"
+      "vbe",
+      "jse"
     ],
     "is_text": false
   },
   {
     "label": "vcard",
-    "group": null,
+    "group": "application",
     "mime_type": "text/vcard",
-    "description": null,
+    "description": "vCard",
     "extensions": [
-      "vcard"
+      "vcard",
+      "vcf"
     ],
-    "is_text": false
+    "is_text": true
+  },
+  {
+    "label": "vcf_genomics",
+    "group": "application",
+    "mime_type": null,
+    "description": "Variant Call Format",
+    "extensions": [
+      "vcf"
+    ],
+    "is_text": true
   },
   {
     "label": "vcs",
-    "group": null,
-    "mime_type": null,
-    "description": null,
-    "extensions": [],
-    "is_text": false
+    "group": "application",
+    "mime_type": "text/x-vcalendar",
+    "description": "vCalendar",
+    "extensions": [
+      "vcs"
+    ],
+    "is_text": true
   },
   {
     "label": "vcxproj",
@@ -3184,10 +4503,12 @@
   },
   {
     "label": "vhd",
-    "group": null,
+    "group": "archive",
     "mime_type": "application/x-vhd",
     "description": "Virtual Hard Disk",
-    "extensions": [],
+    "extensions": [
+      "vhd"
+    ],
     "is_text": false
   },
   {
@@ -3201,6 +4522,16 @@
     "is_text": true
   },
   {
+    "label": "vib",
+    "group": "archive",
+    "mime_type": null,
+    "description": "VMware Installation Bundle",
+    "extensions": [
+      "vib"
+    ],
+    "is_text": false
+  },
+  {
     "label": "visio",
     "group": "document",
     "mime_type": "application/vnd.ms-visio.drawing.main+xml",
@@ -3210,6 +4541,18 @@
       "vsdm",
       "vsdx",
       "vdw"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "vtk",
+    "group": "image",
+    "mime_type": null,
+    "description": "VTK dataset",
+    "extensions": [
+      "vtk",
+      "vtp",
+      "vtu"
     ],
     "is_text": false
   },
@@ -3294,7 +4637,7 @@
   },
   {
     "label": "wim",
-    "group": "unknown",
+    "group": "archive",
     "mime_type": "application/x-ms-wim",
     "description": "Windows Imaging Format",
     "extensions": [
@@ -3311,6 +4654,26 @@
     "description": "Windows Registry text",
     "extensions": [
       "reg"
+    ],
+    "is_text": true
+  },
+  {
+    "label": "wiredtiger",
+    "group": "application",
+    "mime_type": null,
+    "description": "WiredTiger storage",
+    "extensions": [
+      "wt"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "wkt",
+    "group": "application",
+    "mime_type": null,
+    "description": "Well-Known Text geometry",
+    "extensions": [
+      "wkt"
     ],
     "is_text": true
   },
@@ -3386,6 +4749,27 @@
     "is_text": false
   },
   {
+    "label": "xcoff",
+    "group": "executable",
+    "mime_type": null,
+    "description": "XCOFF",
+    "extensions": [
+      "o"
+    ],
+    "is_text": false
+  },
+  {
+    "label": "xgboost",
+    "group": "application",
+    "mime_type": null,
+    "description": "XGBoost model",
+    "extensions": [
+      "json",
+      "ubj"
+    ],
+    "is_text": false
+  },
+  {
     "label": "xls",
     "group": "document",
     "mime_type": "application/vnd.ms-excel",
@@ -3398,7 +4782,7 @@
   {
     "label": "xlsb",
     "group": "document",
-    "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "mime_type": "application/vnd.ms-excel.sheet.binary.macroEnabled.12",
     "description": "Microsoft Excel 2007+ document (binary format)",
     "extensions": [
       "xlsb"
@@ -3438,13 +4822,13 @@
   },
   {
     "label": "xsd",
-    "group": null,
-    "mime_type": null,
-    "description": null,
+    "group": "code",
+    "mime_type": "application/xml",
+    "description": "XML Schema",
     "extensions": [
       "xsd"
     ],
-    "is_text": false
+    "is_text": true
   },
   {
     "label": "xz",
@@ -3479,6 +4863,17 @@
     "is_text": true
   },
   {
+    "label": "zbrush",
+    "group": "image",
+    "mime_type": null,
+    "description": "ZBrush project / tool",
+    "extensions": [
+      "zpr",
+      "ztl"
+    ],
+    "is_text": false
+  },
+  {
     "label": "zig",
     "group": "code",
     "mime_type": "text/zig",
@@ -3500,7 +4895,7 @@
   },
   {
     "label": "zlibstream",
-    "group": "application",
+    "group": "archive",
     "mime_type": "application/zlib",
     "description": "zlib compressed data",
     "extensions": [],

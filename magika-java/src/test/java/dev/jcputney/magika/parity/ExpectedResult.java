@@ -31,8 +31,8 @@ import java.util.Objects;
  * "output": { "label": "...", "score": 0.9876, "overwriteReason": "NONE|LOW_CONFIDENCE|OVERWRITE_MAP" },
  * "score": 0.9876,
  * "status": "ok",
- * "upstream_magika_version": "1.0.2",
- * "upstream_magika_git_sha": "363a441..."
+ * "upstream_magika_version": "1.0.3",
+ * "upstream_magika_git_sha": "9f225aa..."
  * }
  * </pre>
  *

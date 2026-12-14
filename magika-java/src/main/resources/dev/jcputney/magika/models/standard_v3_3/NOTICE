@@ -1,7 +1,7 @@
 standard_v3_3/model.onnx and associated config JSONs are vendored from
 github.com/google/magika under the Apache License 2.0.
 
-Upstream git commit: 363a44183a6f300d5d7143d94a19e6a841671650
+Upstream git commit: 90e8d6fe2488e3b32efaacd85a278846f5c89303
 Upstream source paths:
   - assets/models/standard_v3_3/model.onnx
   - assets/models/standard_v3_3/config.min.json
@@ -9,7 +9,7 @@ Upstream source paths:
     to array-of-entries; see docs/MODEL_CARD.md for details)
   - LICENSE
 Upstream release: main (no release tag at this SHA)
-Vendoring date: 2026-04-24
+Vendoring date: 2026-12-14
 Committed model SHA-256: fe2d2eb49c5f88a9e0a6c048e15d6ffdf86235519c2afc535044de433169ec8c
 
 Upstream repository did not ship a NOTICE file at the pinned SHA; this

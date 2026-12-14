@@ -11,8 +11,8 @@ the pinned upstream Magika Python package.
 See `ORACLE_VERSION` (machine-readable KEY=VALUE lines):
 
 ```
-ORACLE_MAGIKA_VERSION=1.0.2
-ORACLE_MAGIKA_GIT_SHA=363a44183a6f300d5d7143d94a19e6a841671650
+ORACLE_MAGIKA_VERSION=1.0.3
+ORACLE_MAGIKA_GIT_SHA=9f225aa480e675af44343b9160f077073ed1b752
 ```
 
 The parity harness reads `ORACLE_VERSION` via `FixtureLoader.readOracleVersion`
@@ -26,7 +26,7 @@ checked-in script (project rule: no helper scripts / CLI utilities).
 
 1. Install the pinned upstream Python package in a throwaway environment:
    ```
-   uv tool run --from "magika @ git+https://github.com/google/magika.git@<ORACLE_MAGIKA_GIT_SHA>#subdirectory=python" python3
+   uv run --no-project --python 3.12 --with magika==1.0.3 --with onnxruntime==1.32.0 python3
    ```
    (Or equivalent `pipx install` / `pip install` invocation pinning the
    same git SHA so the bundled `standard_v3_3` model matches what
@@ -51,8 +51,8 @@ checked-in script (project rule: no helper scripts / CLI utilities).
      "output": { "label": "<label>", "score": <float>, "overwriteReason": "<NONE|LOW_CONFIDENCE|OVERWRITE_MAP>" },
      "score": <float>,
      "status": "ok",
-     "upstream_magika_version": "1.0.2",
-     "upstream_magika_git_sha": "363a44183a6f300d5d7143d94a19e6a841671650"
+     "upstream_magika_version": "1.0.3",
+     "upstream_magika_git_sha": "9f225aa480e675af44343b9160f077073ed1b752"
    }
    ```
 
@@ -82,7 +82,7 @@ checked-in script (project rule: no helper scripts / CLI utilities).
 
 For fixtures that exercise non-default prediction modes, instantiate `Magika`
 with the `prediction_mode` kwarg before identifying the fixture bytes. The
-pinned upstream `magika==1.0.2` accepts the `PredictionMode` enum directly
+pinned upstream `magika==1.0.3` accepts the `PredictionMode` enum directly
 (verified: `inspect.signature(Magika.__init__)` exposes `prediction_mode`):
 
 ```python
