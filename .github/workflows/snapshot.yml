@@ -36,10 +36,10 @@ jobs:
           # Without this, 'mvn deploy -P github,sign' would fail with 401 Unauthorized when
           # uploading to maven.pkg.github.com.
           server-id: github
-          server-username: GITHUB_ACTOR
-          server-password: GITHUB_TOKEN
+          server-username-env-var: GITHUB_ACTOR
+          server-password-env-var: GITHUB_TOKEN
           gpg-private-key: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
-          gpg-passphrase: MAVEN_GPG_PASSPHRASE
+          gpg-passphrase-env-var: MAVEN_GPG_PASSPHRASE
 
       - name: Publish snapshot to GitHub Packages
         run: mvn -B -ntp -Dstyle.color=always deploy -P github,sign -DskipTests=true
