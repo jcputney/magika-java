@@ -98,7 +98,68 @@ GitHub Actions runners are ephemeral shared VMs with multi-tenant CPU contention
 
 ---
 
-## ONNX Runtime 1.32.0 measurements (2026-12-14)
+## 0.6.0 stream and inference measurements (2026-12-14)
+
+The stream implementation keeps a fixed buffer for the model's byte windows.
+A generated stream of 2 GiB plus 17 bytes produced the expected result with
+a 64 MiB Java heap. This checks heap use, excluding native model memory.
+
+### Multi-row inference
+
+We retained parallel single-row inference in `identifyPaths`. On the CPU
+below, one multi-row tensor took about five times as long at ten rows.
+A different thread count or execution provider could change this result.
+
+| Rows | Parallel single-row calls (ms) | One multi-row call (ms) |
+|---:|---:|---:|
+| 1 | 15.108 | 14.768 |
+| 10 | 33.976 | 166.650 |
+| 100 | 146.104 | 1,971.692 |
+| 1,000 | 819.960 | 21,799.853 |
+
+This separate experiment timed tensor creation, inference and output reads
+after preparing the tokens. Rows cycled through the Java, GIF and TAR fixtures.
+Both paths shared an ONNX Runtime 1.32.0 CPU session with basic graph
+optimization and one intra-op thread. A reused 32-thread ForkJoinPool ran
+the single-row calls. Each cell is the median of five runs after two warmups.
+The top label matched for every row. The largest absolute score difference
+was 0.00001294 (rounded up).
+
+### Public API benchmarks
+
+The table reports the second of two JMH runs, after local builds finished.
+Both used the Linux host and settings described for 0.5.0 below.
+The short runs have wide error bounds, so they cannot establish a precise
+change in throughput between versions.
+
+| Method | Fixture or batch size | Mode | Mean | JMH error (99.9%) | Unit |
+|---|---|---|---:|---:|---|
+| identifyBytes | synthetic:1B-sub-threshold | thrpt | 5,811,298.345 | ±10,291,090.468 | ops/s |
+| identifyBytes | images/sample.gif | thrpt | 45.396 | ±29.225 | ops/s |
+| identifyBytes | code/sample.java | thrpt | 46.133 | ±31.950 | ops/s |
+| identifyBytes | archives/sample.tar | thrpt | 33.368 | ±32.393 | ops/s |
+| identifyPath | images/sample.gif | thrpt | 47.203 | ±35.827 | ops/s |
+| identifyPath | code/sample.java | thrpt | 44.429 | ±20.973 | ops/s |
+| identifyPath | archives/sample.tar | thrpt | 43.574 | ±55.879 | ops/s |
+| identifyStream | images/sample.gif | thrpt | 57.962 | ±14.695 | ops/s |
+| identifyStream | code/sample.java | thrpt | 48.069 | ±19.160 | ops/s |
+| identifyStream | archives/sample.tar | thrpt | 47.331 | ±61.604 | ops/s |
+| identifyBytes | synthetic:1B-sub-threshold | avgt | 0.133 | ±0.102 | us/op |
+| identifyBytes | images/sample.gif | avgt | 20,368.706 | ±13,627.142 | us/op |
+| identifyBytes | code/sample.java | avgt | 21,075.478 | ±20,857.216 | us/op |
+| identifyBytes | archives/sample.tar | avgt | 20,124.233 | ±20,840.306 | us/op |
+| identifyPath | images/sample.gif | avgt | 19,824.896 | ±11,603.912 | us/op |
+| identifyPath | code/sample.java | avgt | 21,304.805 | ±20,117.268 | us/op |
+| identifyPath | archives/sample.tar | avgt | 20,185.561 | ±10,387.433 | us/op |
+| identifyPaths | 1 | avgt | 25.636 | ±8.201 | ms/op |
+| identifyPaths | 10 | avgt | 60.333 | ±41.838 | ms/op |
+| identifyPaths | 100 | avgt | 209.858 | ±252.209 | ms/op |
+| identifyStream | images/sample.gif | avgt | 19,164.769 | ±9,814.117 | us/op |
+| identifyStream | code/sample.java | avgt | 16,594.550 | ±4,343.334 | us/op |
+| identifyStream | archives/sample.tar | avgt | 17,645.580 | ±5,706.219 | us/op |
+| coldFirstCall | — | ss | 229.589 | ±646.045 | ms/op |
+
+## 0.5.0 ONNX Runtime 1.32.0 measurements (2026-12-14)
 
 Linux x86-64, Intel Xeon Gold 6252 at 2.10 GHz, 32 visible processors,
 Amazon Corretto 17.0.20, JMH 1.37, CPU inference with `standard_v3_3`.
