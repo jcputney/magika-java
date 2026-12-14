@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.io.ByteArrayInputStream;
+import java.io.FilterInputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -70,6 +71,22 @@ class MagikaTikaDetectorIT {
       assertThatThrownBy(() -> detector.detect(input, new Metadata(), new ParseContext()))
         .isInstanceOf(IOException.class).hasMessageContaining("maxInputBytes=8");
       assertThat(input.read()).isEqualTo(42);
+    }
+  }
+
+  @Test
+  void limit_failure_preserves_a_secondary_reset_failure() throws Exception {
+    try (MagikaTikaDetector detector = MagikaTikaDetector.builder().maxInputBytes(8).build();
+      FilterInputStream input = new FilterInputStream(new ByteArrayInputStream(new byte[9])) {
+        @Override
+        public void reset() throws IOException {
+          throw new IOException("reset failed");
+        }
+      }) {
+      assertThatThrownBy(() -> detector.detect(input, new Metadata()))
+        .isInstanceOf(IOException.class)
+        .hasMessageContaining("maxInputBytes=8")
+        .hasSuppressedException(new IOException("reset failed"));
     }
   }
 

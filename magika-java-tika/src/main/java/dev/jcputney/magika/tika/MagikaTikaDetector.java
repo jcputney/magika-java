@@ -22,6 +22,7 @@ import dev.jcputney.magika.MagikaException;
 import dev.jcputney.magika.PredictionMode;
 import dev.jcputney.magika.Status;
 import java.io.ByteArrayOutputStream;
+import java.io.Closeable;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Locale;
@@ -217,10 +218,9 @@ public final class MagikaTikaDetector implements Detector, AutoCloseable {
     }
     // Include the single byte used to distinguish exact-length from oversized input.
     input.mark((int) Math.min(maxBytes, Integer.MAX_VALUE - 1L) + 1);
-    try {
+    // Keep the read exception primary if resetting the stream also fails.
+    try (Closeable reset = input::reset) {
       return readBounded(input, maxBytes);
-    } finally {
-      input.reset();
     }
   }
 
