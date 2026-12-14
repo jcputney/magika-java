@@ -25,6 +25,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledOnOs;
+import org.junit.jupiter.api.condition.OS;
 import org.junit.jupiter.api.io.TempDir;
 
 @Tag("unit")
@@ -34,6 +36,20 @@ class MainTest {
 
   private int run(String... args) {
     return Main.run(args, new PrintStream(stdout), new PrintStream(stderr));
+  }
+
+  @Test
+  @EnabledOnOs({OS.LINUX, OS.MAC})
+  void followsOnlyTheRequestedDirectoryLink(
+    @TempDir
+    Path dir) throws Exception {
+    Path data = Files.createDirectory(dir.resolve("data"));
+    Files.writeString(data.resolve("sample.txt"), "text");
+    Files.createSymbolicLink(data.resolve("loop"), data);
+    Path link = Files.createSymbolicLink(dir.resolve("link"), data);
+    assertThat(run("identify", "--recursive", link.toString())).isZero();
+    assertThat(stdout.toString().lines().toList()).hasSize(1);
+    assertThat(stdout.toString()).contains("sample.txt");
   }
 
   @Test

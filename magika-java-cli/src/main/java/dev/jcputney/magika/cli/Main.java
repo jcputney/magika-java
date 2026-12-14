@@ -139,7 +139,9 @@ public final class Main {
       return Stream.of(path);
     }
     if (recursive && Files.isDirectory(path)) {
-      return Files.walk(path).filter(Files::isRegularFile);
+      // Resolve only the explicit root. Do not follow nested directory links.
+      Path root = Files.isSymbolicLink(path) ? path.toRealPath() : path;
+      return Files.walk(root).filter(Files::isRegularFile);
     }
     throw new IOException("Expected a regular file or a directory with --recursive");
   }
