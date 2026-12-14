@@ -7,6 +7,10 @@ updates:
       time: "09:00"
       timezone: "America/New_York"
     open-pull-requests-limit: 5
+    # Keep the transitive dependency on Tika 3. CI also checks the Tika 4 API.
+    ignore:
+      - dependency-name: "org.apache.tika:tika-core"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "deps(maven)"
 

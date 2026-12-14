@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Tika 4 detector support in the existing adapter JAR. The default dependency
+  remains Tika 3. Tika 4 applications can select their own `tika-core` version.
+
 ## [0.5.0] - 2026-12-14
 
 ### Changed

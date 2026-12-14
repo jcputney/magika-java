@@ -47,6 +47,10 @@ jobs:
       - name: Verify (compile + unit + parity + archunit + spotless + license)
         run: mvn -B -ntp verify
 
+      - name: Verify adapter against Tika 4
+        if: runner.os == 'Linux'
+        run: mvn -B -ntp -pl magika-java-tika -am -Dversion.tika=4.3.0 -Dinvoker.skip=true clean verify
+
       - name: Upload failsafe reports on failure
         if: failure()
         uses: actions/upload-artifact@v7
