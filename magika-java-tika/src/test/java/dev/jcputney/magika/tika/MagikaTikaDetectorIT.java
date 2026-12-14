@@ -76,10 +76,12 @@ class MagikaTikaDetectorIT {
 
   @Test
   void limit_failure_preserves_a_secondary_reset_failure() throws Exception {
-    try (MagikaTikaDetector detector = MagikaTikaDetector.builder().maxInputBytes(8).build();
-      FilterInputStream input = new FilterInputStream(new ByteArrayInputStream(new byte[9])) {
+    byte[] payload = new byte[16384];
+    int limit = 8;
+    try (MagikaTikaDetector detector = MagikaTikaDetector.builder().maxInputBytes(limit).build();
+      FilterInputStream input = new FilterInputStream(new ByteArrayInputStream(payload)) {
         @Override
-        public void reset() throws IOException {
+        public synchronized void reset() throws IOException {
           throw new IOException("reset failed");
         }
       }) {
@@ -87,6 +89,8 @@ class MagikaTikaDetectorIT {
         .isInstanceOf(IOException.class)
         .hasMessageContaining("maxInputBytes=8")
         .hasSuppressedException(new IOException("reset failed"));
+      // Reset failed, so the remaining bytes reveal exactly how far the detector read.
+      assertThat(payload.length - input.available()).isEqualTo(limit + 1);
     }
   }
 

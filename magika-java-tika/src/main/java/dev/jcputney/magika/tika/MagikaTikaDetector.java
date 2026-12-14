@@ -164,7 +164,7 @@ public final class MagikaTikaDetector implements Detector, AutoCloseable {
    * Tika 4 entry point. The detector contract treats metadata as read-only and requires
    * octet-stream for missing input or inconclusive results.
    */
-  public MediaType detect(TikaInputStream input, Metadata metadata, ParseContext context)
+  public MediaType detect(TikaInputStream input, Metadata ignoredMetadata, ParseContext ignoredContext)
     throws IOException {
     MediaType type = input == null ? null : detectType(input, null);
     return type == null ? MediaType.OCTET_STREAM : type;
