@@ -24,14 +24,14 @@ Maven:
 <dependency>
   <groupId>dev.jcputney</groupId>
   <artifactId>magika-java</artifactId>
-  <version>0.5.0</version>
+  <version>0.6.0</version>
 </dependency>
 ```
 
 Gradle:
 
 ```groovy
-implementation 'dev.jcputney:magika-java:0.5.0'
+implementation 'dev.jcputney:magika-java:0.6.0'
 ```
 
 Optional Apache Tika adapter:
@@ -40,7 +40,7 @@ Optional Apache Tika adapter:
 <dependency>
   <groupId>dev.jcputney</groupId>
   <artifactId>magika-java-tika</artifactId>
-  <version>0.5.0</version>
+  <version>0.6.0</version>
 </dependency>
 ```
 
@@ -190,8 +190,7 @@ ExpectedContentTypes docs = ExpectedContentTypes.anyOf(
 
 ### Apache Tika adapter
 
-**Version 0.5.0 supports Tika 3.** The Tika 4 entry point is available
-in the development snapshot (`0.5.1-SNAPSHOT`).
+Version 0.6.0 supports both Tika 3 and Tika 4.
 
 `dev.jcputney:magika-java-tika` provides a pure-Java
 `org.apache.tika.detect.Detector` implementation backed by the embedded ONNX
@@ -216,9 +215,9 @@ return `MediaType.OCTET_STREAM` instead. Unless you set `emitMetadata(false)`,
 the method writes `magika:*` keys such as `magika:label`, `magika:mime_type`,
 `magika:group` and `magika:score` to the supplied metadata.
 
-#### Tika 4 (development snapshot)
+#### Tika 4
 
-The snapshot JAR implements both detector signatures and depends on Tika 3
+The adapter JAR implements both detector signatures and depends on Tika 3
 by default. For Tika 4, declare `org.apache.tika:tika-core` directly at your
 Tika 4 version. CI tests the default Tika 3 dependency and Tika 4.3.0.
 

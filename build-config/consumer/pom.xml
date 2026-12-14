@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <!-- Standalone consumer. Never inherit the reactor's dependency management. -->
+    <groupId>dev.jcputney.it</groupId>
+    <artifactId>published-consumer</artifactId>
+    <version>1</version>
+    <dependencies>
+        <dependency>
+            <groupId>dev.jcputney</groupId>
+            <artifactId>magika-java</artifactId>
+            <version>${magika.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>dev.jcputney</groupId>
+            <artifactId>magika-java-tika</artifactId>
+            <version>${magika.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>dev.jcputney</groupId>
+            <artifactId>magika-java-cli</artifactId>
+            <version>${magika.version}</version>
+        </dependency>
+    </dependencies>
+</project>

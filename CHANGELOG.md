@@ -7,10 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-14
+
 ### Added
 
+- Seekable channel APIs for identification, detection and allowlist verification.
+  The channel remains open and its position is restored.
+- Optional Java 17 CLI with recursive identification, JSON Lines output and
+  MIME verification. Download the CLI ZIP from this release.
+- A generated catalog of 214 model labels, automated upstream checks and
+  compatibility reports for registry updates.
+- Post-publication checks for the core, Tika and CLI artifacts on Maven Central.
 - Tika 4 detector support in the existing adapter JAR. The default dependency
   remains Tika 3. Tika 4 applications can select their own `tika-core` version.
+
+### Changed
+
+- Streams use fixed-size buffers while retaining the raw leading and trailing
+  blocks. Input limits still apply to total stream length. The Tika adapter
+  shares this implementation.
+- Expanded parity coverage from 35 to 130 fixtures. The model and metadata
+  are unchanged. The [2.0 comparison](https://github.com/jcputney/magika-java/blob/v0.6.0/docs/upstream.md) documents why this
+  version continues to follow Python Magika 1.0.3.
+- Kept parallel single-row inference after benchmarking multi-row tensors.
+  See the [benchmark results](https://github.com/jcputney/magika-java/blob/v0.6.0/docs/perf.md).
 
 ## [0.5.0] - 2026-12-14
 
@@ -90,7 +110,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and in the `.planning/milestones/` archives. No `## [0.1.0]` / `## [0.2.0]` sections
   appear here by design — those versions had no external consumers.
 
-[Unreleased]: https://github.com/jcputney/magika-java/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/jcputney/magika-java/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/jcputney/magika-java/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/jcputney/magika-java/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/jcputney/magika-java/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/jcputney/magika-java/releases/tag/v0.3.0
