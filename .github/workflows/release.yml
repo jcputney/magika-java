@@ -76,9 +76,9 @@ jobs:
     needs: verify
     permissions:
       contents: write
-      # id-token + attestations needed by actions/attest-build-provenance and
-      # actions/attest-sbom — these mint sigstore-backed attestations against
-      # the GitHub OIDC token and write them to the repo's attestation log.
+      # id-token + attestations needed by actions/attest,
+      # which mints sigstore-backed attestations against
+      # the GitHub OIDC token and writes them to the repo's attestation log.
       id-token: write
       attestations: write
     runs-on: ubuntu-latest
@@ -104,12 +104,12 @@ jobs:
           # per P-07 (NOT legacy oss.sonatype.org). Secret names retain "OSSRH" for mjml-java
           # parity, but the credentials are Central Portal.
           server-id: central
-          server-username: OSSRH_USERNAME
-          server-password: OSSRH_TOKEN
+          server-username-env-var: OSSRH_USERNAME
+          server-password-env-var: OSSRH_TOKEN
           gpg-private-key: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
-          gpg-passphrase: MAVEN_GPG_PASSPHRASE
+          gpg-passphrase-env-var: MAVEN_GPG_PASSPHRASE
 
-      - name: Publish package to Maven Central
+      - name: Stage and validate packages on Maven Central
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -127,7 +127,12 @@ jobs:
           echo "RELEASE_TAG=${RELEASE_TAG}" >> "$GITHUB_ENV"
           mvn -B -ntp -Dstyle.color=always release:perform -P sign \
             "-DconnectionUrl=scm:git:https://github.com/${REPO}.git"
-          echo "Released ${RELEASE_TAG} 🚀" >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "### Maven Central approval required for ${RELEASE_TAG}"
+            echo "The deployment is validated. Select **Publish** for this version in"
+            echo "[Central Portal](https://central.sonatype.com/publishing/deployments)."
+            echo "The GitHub release is created separately."
+          } >> "$GITHUB_STEP_SUMMARY"
         env:
           OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
           OSSRH_TOKEN: ${{ secrets.OSSRH_TOKEN }}
@@ -181,18 +186,18 @@ jobs:
           ls -la release-assets/
 
       - name: Attest build provenance for JARs
-        uses: actions/attest-build-provenance@v4
+        uses: actions/attest@v4
         with:
           subject-path: 'release-assets/*.jar'
 
       - name: Attest magika-java SBOM
-        uses: actions/attest-sbom@v4
+        uses: actions/attest@v4
         with:
           subject-path: 'release-assets/magika-java-${{ env.RELEASE_VERSION }}.jar'
           sbom-path: 'release-assets/magika-java-${{ env.RELEASE_VERSION }}-cyclonedx.json'
 
       - name: Attest magika-java-tika SBOM
-        uses: actions/attest-sbom@v4
+        uses: actions/attest@v4
         with:
           subject-path: 'release-assets/magika-java-tika-${{ env.RELEASE_VERSION }}.jar'
           sbom-path: 'release-assets/magika-java-tika-${{ env.RELEASE_VERSION }}-cyclonedx.json'
